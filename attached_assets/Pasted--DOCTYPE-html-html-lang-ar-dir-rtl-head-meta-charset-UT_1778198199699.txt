@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrafi - حرفيين المغرب</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f5f5f5; padding-bottom: 70px; transition: 0.3s; }
+.header { background: #2563eb; color: white; padding: 15px; text-align: center; font-size: 20px; font-weight: bold; position: relative; }
+.lang-switch { position: absolute; left: 15px; top: 12px; }
+.lang-switch select { padding: 5px; border-radius: 6px; border: none; font-size: 14px; }
+  [dir="ltr"].lang-switch { left: auto; right: 15px; }
+.tabs { display: flex; background: white; position: fixed; bottom: 0; width: 100%; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); }
+.tab { flex: 1; padding: 12px; text-align: center; border: none; background: white; }
+.tab.active { color: #2563eb; border-top: 3px solid #2563eb; }
+.page { display: none; padding: 15px; }
+.page.active { display: block; }
+.card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  input, select, button { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+  button { background: #2563eb; color: white; border: none; font-weight: bold; cursor: pointer; }
+.btn-call { background: #16a34a; }
+.btn-whatsapp { background: #25D366; }
+.verified { color: #2563eb; font-weight: bold; }
+.badge { background: #2563eb; color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+.craftsman { display: flex; gap: 12px; align-items: center; }
+.craftsman img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+  [dir="ltr"] { text-align: left; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="lang-switch">
+    <select id="langSelect" onchange="changeLang(this.value)">
+      <option value="ar">🇲🇦 العربية</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+    </select>
+  </div>
+  <span data-translate="title">🔧 حرفيين المغرب</span>
+</div>
+<div id="searchPage" class="page active">
+  <div class="card">
+    <input type="text" id="searchInput" data-translate-placeholder="search_placeholder">
+    <select id="cityFilter">
+      <option value="" data-translate="all_cities">كل المدن</option>
+      <option value="كازا">الدار البيضاء</option>
+      <option value="الرباط">الرباط</option>
+      <option value="فاس">فاس</option>
+      <option value="مراكش">مراكش</option>
+    </select>
+    <button onclick="searchCraftsmen()" data-translate="search_btn">قلب</button>
+  </div>
+  <div id="craftsmenList"></div>
+</div>
+<div id="registerPage" class="page">
+  <div class="card">
+    <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
+    <input type="text" id="name" data-translate-placeholder="name_placeholder">
+    <select id="job">
+      <option value="" data-translate="choose_job">اختر المهنة</option>
+      <option value="بلومبي" data-translate="plumber">بلومبي</option>
+      <option value="كهربائي" data-translate="electrician">كهربائي</option>
+      <option value="نجار" data-translate="carpenter">نجار</option>
+      <option value="صباغ" data-translate="painter">صباغ</option>
+    </select>
+    <select id="city">
+      <option value="" data-translate="choose_city">اختر المدينة</option>
+      <option value="كازا">الدار البيضاء</option>
+      <option value="الرباط">الرباط</option>
+      <option value="فاس">فاس</option>
+    </select>
+    <input type="tel" id="phone" data-translate-placeholder="phone_placeholder">
+    <button onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
+  </div>
+  <div class="card" id="verifySection" style="display:none;">
+    <h3 data-translate="verify_title">وثق حسابك ✅ و جيب زبناء كثر</h3>
+    <p data-translate="verify_desc">صور البطاقة الوطنية + سيلفي مع البطاقة</p>
+    <input type="file" id="idCard" accept="image/*">
+    <input type="file" id="selfie" accept="image/*">
+    <button onclick="submitVerification()" data-translate="submit_verify">صيفط للتوثيق</button>
+  </div>
+</div>
+<div id="adminPage" class="page">
+  <div class="card">
+    <h3 data-translate="admin_title">طلبات التوثيق</h3>
+    <div id="pendingList"></div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="showPage('searchPage', this)" data-translate="tab_search">🔍 قلب</button>
+  <button class="tab" onclick="showPage('registerPage', this)" data-translate="tab_register">➕ تسجل</button>
+  <button class="tab" onclick="showPage('adminPage', this)" data-translate="tab_admin">🔐 أدمن</button>
+</div>
+<script>
+const translations = {
+  ar: { title: "🔧 حرفيين المغرب", search_placeholder: "شنو خاصك؟ بلومبي، كهربائي...", all_cities: "كل المدن", search_btn: "قلب", register_title: "تسجيل حرفي جديد", name_placeholder: "الاسم الكامل", choose_job: "اختر المهنة", plumber: "بلومبي", electrician: "كهربائي", carpenter: "نجار", painter: "صباغ", choose_city: "اختر المدينة", phone_placeholder: "رقم الهاتف 06...", register_btn: "تسجل", verify_title: "وثق حسابك ✅ و جيب زبناء كثر", verify_desc: "صور البطاقة الوطنية + سيلفي مع البطاقة", submit_verify: "صيفط للتوثيق", admin_title: "طلبات التوثيق", tab_search: "🔍 قلب", tab_register: "➕ تسجل", tab_admin: "🔐 أدمن", verified: "✅ موثق", trusted: "موثوق", call: "📞 اتصل", whatsapp: "💬 واتساب", no_craftsmen: "ما كاين حتى حرفي", fill_all: "عمر كلشي أ خويا", registered: "تسجلتي! دابا وثق حسابك باش تطلع الأول", upload_both: "صور البطاقة + السيلفي", sent_review: "تصيفط للمراجعة. غادي نردو عليك فـ 24 ساعة", no_requests: "ما كاين حتى طلب", verify_success: "توثق بنجاح!", verify_btn: "✅ وثق", reject_btn: "❌ رفض" },
+  fr: { title: "🔧 Artisans du Maroc", search_placeholder: "Que cherchez-vous? Plombier, électricien...", all_cities: "Toutes les villes", search_btn: "Rechercher", register_title: "Inscription Artisan", name_placeholder: "Nom complet", choose_job: "Choisir métier", plumber: "Plombier", electrician: "Électricien", carpenter: "Menuisier", painter: "Peintre", choose_city: "Choisir ville", phone_placeholder: "Téléphone 06...", register_btn: "S'inscrire", verify_title: "Vérifiez votre compte ✅ Plus de clients", verify_desc: "Photo CIN + Selfie avec CIN", submit_verify: "Envoyer pour vérification", admin_title: "Demandes de vérification", tab_search: "🔍 Rechercher", tab_register: "➕ Inscription", tab_admin: "🔐 Admin", verified: "✅ Vérifié", trusted: "Fiable", call: "📞 Appeler", whatsapp: "💬 WhatsApp", no_craftsmen: "Aucun artisan trouvé", fill_all: "Remplissez tout svp", registered: "Inscrit! Vérifiez votre compte pour être premier", upload_both: "Photo CIN + Selfie", sent_review: "Envoyé. Réponse sous 24h", no_requests: "Aucune demande", verify_success: "Vérifié avec succès!", verify_btn: "✅ Vérifier", reject_btn: "❌ Rejeter" },
+  en: { title: "🔧 Morocco Craftsmen", search_placeholder: "What do you need? Plumber, electrician...", all_cities: "All Cities", search_btn: "Search", register_title: "Register as Craftsman", name_placeholder: "Full Name", choose_job: "Choose Job", plumber: "Plumber", electrician: "Electrician", carpenter: "Carpenter", painter: "Painter", choose_city: "Choose City", phone_placeholder: "Phone 06...", register_btn: "Register", verify_title: "Verify Account ✅ Get More Clients", verify_desc: "ID Card Photo + Selfie with ID", submit_verify: "Submit for Verification", admin_title: "Verification Requests", tab_search: "🔍 Search", tab_register: "➕ Register", tab_admin: "🔐 Admin", verified: "✅ Verified", trusted: "Trusted", call: "📞 Call", whatsapp: "💬 WhatsApp", no_craftsmen: "No craftsmen found", fill_all: "Please fill all fields", registered: "Registered! Verify your account to rank first", upload_both: "Upload ID + Selfie", sent_review: "Sent for review. Reply within 24h", no_requests: "No requests", verify_success: "Verified successfully!", verify_btn: "✅ Verify", reject_btn: "❌ Reject" }
+};
+let currentLang = localStorage.getItem('lang') || 'ar';
+let craftsmen = JSON.parse(localStorage.getItem('craftsmen') || '[]');
+let currentUser = null;
+function changeLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar'? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-translate]').forEach(el => {
+    el.textContent = translations[lang][el.dataset.translate];
+  });
+  document.querySelectorAll('[data-translate-placeholder]').forEach(el => {
+    el.placeholder = translations[lang][el.dataset.translatePlaceholder];
+  });
+  document.getElementById('langSelect').value = lang;
+  displayCraftsmen();
+  showPending();
+}
+function showPage(pageId, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  btn.classList.add('active');
+  if(pageId === 'searchPage') displayCraftsmen();
+  if(pageId === 'adminPage') showPending();
+}
+function registerCraftsman() {
+  const name = document.getElementById('name').value;
+  const job = document.getElementById('job').value;
+  const city = document.getElementById('city').value;
+  const phone = document.getElementById('phone').value;
+  if(!name ||!job ||!city ||!phone) return alert(translations[currentLang].fill_all);
+  currentUser = { id: Date.now(), name, job, city, phone, verified: false, pending: false };
+  craftsmen.push(currentUser);
+  localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+  document.getElementById('verifySection').style.display = 'block';
+  alert(translations[currentLang].registered);
+}
+function submitVerification() {
+  const idCard = document.getElementById('idCard').files[0];
+  const selfie = document.getElementById('selfie').files[0];
+  if(!idCard ||!selfie) return alert(translations[currentLang].upload_both);
+  currentUser.pending = true;
+  localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+  alert(translations[currentLang].sent_review);
+  showPage('searchPage', document.querySelector('.tab'));
+}
+function displayCraftsmen() {
+  const list = document.getElementById('craftsmenList');
+  const search = document.getElementById('searchInput').value;
+  const city = document.getElementById('cityFilter').value;
+  let filtered = craftsmen.filter(c =>
+    (!search || c.job.includes(search) || c.name.includes(search)) &&
+    (!city || c.city === city)
+  );
+  filtered.sort((a, b) => b.verified - a.verified);
+  list.innerHTML = filtered.map(c => `
+    <div class="card">
+      <div class="craftsman">
+        <img src="https://ui-avatars.com/api/?name=${c.name}&background=random" alt="">
+        <div style="flex:1">
+          <h4>${c.name} ${c.verified? `<span class="verified">${translations[currentLang].verified}</span>` : ''}</h4>
+          <p>${c.job} - ${c.city}</p>
+          ${c.verified? `<span class="badge">${translations[currentLang].trusted}</span>` : ''}
+        </div>
+      <button class="btn-call" onclick="window.location.href='tel:${c.phone}'">${translations[currentLang].call}</button>
+      <button class="btn-whatsapp" onclick="window.location.href='https://wa.me/212${c.phone.substring(1)}'">${translations[currentLang].whatsapp}</button>
+    </div>
+  `).join('') || `<p style="text-align:center">${translations[currentLang].no_craftsmen}</p>`;
+}
+function showPending() {
+  const pending = craftsmen.filter(c => c.pending &&!c.verified);
+  document.getElementById('pendingList').innerHTML = pending.map(c => `
+    <div class="card">
+      <h4>${c.name} - ${c.job}</h4>
+      <p>${c.city} - ${c.phone}</p>
+      <button onclick="verifyCraftsman(${c.id})">${translations[currentLang].verify_btn}</button>
+      <button style="background:#dc2626" onclick="rejectCraftsman(${c.id})">${translations[currentLang].reject_btn}</button>
+    </div>
+  `).join('') || `<p>${translations[currentLang].no_requests}</p>`;
+}
+function verifyCraftsman(id) {
+  craftsmen = craftsmen.map(c => c.id === id? {...c, verified: true, pending: false} : c);
+  localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+  showPending();
+  alert(translations[currentLang].verify_success);
+}
+function rejectCraftsman(id) {
+  craftsmen = craftsmen.map(c => c.id === id? {...c, pending: false} : c);
+  localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+  showPending();
+}
+function searchCraftsmen() { displayCraftsmen(); }
+if(craftsmen.length === 0) {
+  craftsmen = [
+    {id: 1, name: "أحمد البلوبمي", job: "بلومبي", city: "كازا", phone: "0612345678", verified: true, pending: false},
+    {id: 2, name: "Youssef Najjar", job: "نجار", city: "الرباط", phone: "0698765432", verified: false, pending: false}
+  ];
+  localStorage.setItem('craftsmen', JSON.stringify(craftsmen));
+}
+changeLang(currentLang);
+</script>
+</body>
+</html>
