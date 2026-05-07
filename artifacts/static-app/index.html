@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Static App</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav container">
+        <span class="logo">MyApp</span>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container">
+          <h1 class="hero-title">Hello, World!</h1>
+          <p class="hero-subtitle">A clean HTML, CSS &amp; JavaScript boilerplate — ready for you to build on.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="cta-btn">Get Started</button>
+            <button class="btn btn-secondary" id="theme-toggle">Toggle Dark Mode</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <h2 class="section-title">About</h2>
+          <div class="cards">
+            <div class="card">
+              <div class="card-icon">📄</div>
+              <h3>HTML</h3>
+              <p>Semantic markup that is accessible and easy to read.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">🎨</div>
+              <h3>CSS</h3>
+              <p>Clean custom properties, responsive layout, and dark mode support.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">⚡</div>
+              <h3>JavaScript</h3>
+              <p>Vanilla ES module JavaScript — no frameworks, no build step needed.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">Contact</h2>
+          <form class="form" id="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Say something..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+          <div class="toast" id="toast" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; <span id="year"></span> MyApp. Built with plain HTML, CSS &amp; JS.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
