@@ -1,5 +1,5 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-body { background: #f5f5f5; padding-bottom: 70px; }
+body { background: #f5f5f5; padding-bottom: 100px; }
 
 /* ── Header ── */
 .header {
@@ -57,11 +57,12 @@ textarea { resize: vertical; min-height: 70px; }
 .gps-block p { color: #334155; margin-bottom: 12px; font-size: 15px; }
 .gps-block button { max-width: 260px; margin: 0 auto; display: block; }
 
-/* ── Button variants ── */
+/* ── Buttons ── */
 .btn-call { background: #16a34a; }
 .btn-whatsapp { background: #25D366; }
 .btn-gallery { background: #7c3aed; }
 .btn-jobdone { background: #ea580c; }
+.btn-secondary { background: #475569 !important; }
 .btn-inline { width: auto; padding: 8px 14px; font-size: 13px; margin: 3px 3px 3px 0; border-radius: 20px; }
 
 /* ── Craftsman card ── */
@@ -80,9 +81,7 @@ textarea { resize: vertical; min-height: 70px; }
 }
 
 /* ── Rating display ── */
-.rating-display {
-  display: block; font-size: 15px; color: #f59e0b; margin: 3px 0;
-}
+.rating-display { display: block; font-size: 15px; color: #f59e0b; margin: 3px 0; }
 .rating-display small { color: #64748b; font-size: 12px; }
 
 /* ── Gallery ── */
@@ -116,7 +115,7 @@ textarea { resize: vertical; min-height: 70px; }
   font-size: 28px; cursor: pointer; width: auto; padding: 0 8px; margin: 0;
 }
 
-/* ── Rating modal ── */
+/* ── Modals ── */
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.6);
   z-index: 900; align-items: center; justify-content: center; padding: 20px;
@@ -124,7 +123,9 @@ textarea { resize: vertical; min-height: 70px; }
 .modal-box {
   background: white; border-radius: 16px; padding: 24px;
   width: 100%; max-width: 360px; position: relative; text-align: center;
+  max-height: 85vh; overflow-y: auto;
 }
+.modal-box--wide { max-width: 440px; text-align: start; }
 .modal-close {
   position: absolute; top: 12px; right: 12px;
   background: none; border: none; font-size: 22px; color: #64748b;
@@ -134,12 +135,43 @@ textarea { resize: vertical; min-height: 70px; }
 
 /* ── Star picker ── */
 .star-picker { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; direction: ltr; }
-.star {
-  font-size: 38px; cursor: pointer; color: #cbd5e1;
-  transition: color 0.15s, transform 0.1s; user-select: none; line-height: 1;
-}
+.star { font-size: 38px; cursor: pointer; color: #cbd5e1; transition: color 0.15s; user-select: none; line-height: 1; }
 .star:hover, .star--active { color: #f59e0b; }
 .star:active { transform: scale(0.9); }
+
+/* ── Privacy modal content ── */
+.privacy-content ul { padding-inline-start: 20px; }
+.privacy-content li { margin-bottom: 10px; font-size: 14px; line-height: 1.6; color: #334155; }
+.privacy-content p { font-size: 14px; margin-bottom: 12px; color: #1e293b; font-weight: 600; }
+
+/* ── Privacy footer ── */
+.privacy-footer {
+  position: fixed; bottom: 56px; width: 100%;
+  background: white; border-top: 1px solid #f1f5f9;
+  text-align: center; padding: 4px 0; z-index: 99;
+}
+.btn-privacy-link {
+  background: none; border: none; color: #94a3b8; font-size: 12px;
+  cursor: pointer; width: auto; padding: 4px 12px; margin: 0;
+  text-decoration: underline;
+}
+.btn-privacy-link:hover { color: #2563eb; }
+
+/* ── Admin log entries ── */
+.log-entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px;
+}
+.log-action {
+  font-weight: bold; padding: 2px 8px; border-radius: 8px; font-size: 11px; text-transform: uppercase;
+}
+.log-action--approve { background: #dcfce7; color: #166534; }
+.log-action--reject { background: #fee2e2; color: #991b1b; }
+.log-detail { color: #334155; }
+.log-time { color: #94a3b8; font-size: 11px; white-space: nowrap; }
+.log-ip { color: #cbd5e1; font-size: 10px; font-family: monospace; }
 
 /* ── Media upload section ── */
 .media-upload-section h4 { font-size: 15px; font-weight: 600; margin: 12px 0 4px; color: #1e293b; }

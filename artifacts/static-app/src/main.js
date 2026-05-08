@@ -1,6 +1,6 @@
 const API_BASE = "/api";
 
-// ── i18n ──────────────────────────────────────────────────────
+// ── i18n ──────────────────────────────────────────────────────────────────────
 
 const translations = {
   ar: {
@@ -15,12 +15,20 @@ const translations = {
     verify_title: "وثق حسابك ✅ و جيب زبناء كثر",
     verify_desc: "صور البطاقة الوطنية + سيلفي مع البطاقة",
     submit_verify: "صيفط للتوثيق",
-    admin_title: "طلبات التوثيق",
+    admin_title: "لوحة الأدمن",
+    admin_pass_placeholder: "كلمة السر...",
+    admin_login_btn: "دخول",
+    admin_wrong_pass: "❌ كلمة السر غلط",
+    admin_requests_title: "طلبات التوثيق",
+    view_logs_btn: "📋 السجل",
+    admin_logs_title: "سجل الإجراءات",
     tab_search: "🔍 قلب", tab_register: "➕ تسجل", tab_admin: "🔐 أدمن",
     verified: "✅ موثوق", trusted: "حرفي موثوق",
-    call: "📞 تصل", whatsapp: "💬 واتساب",
+    contact_via_app: "📞 تواصل عبر التطبيق",
+    call: "📞 اتصال", whatsapp: "💬 واتساب",
     view_gallery: "📸 الأشغال", hide_gallery: "🔼 خبي",
     job_done: "✅ خلصت الخدمة",
+    report_review: "🚩 بلاغ",
     no_craftsmen: "ما كاين حتى حرفي",
     fill_all: "عمر جميع الخانات",
     registered: "تسجلتي بنجاح!",
@@ -41,17 +49,14 @@ const translations = {
     photo_added: "تزادت الصورة!", video_added: "تزاد الفيديو!",
     invalid_video: "الرابط ما صحيحش",
     media_section_title: "🖼️ زيد صور وفيديوهات لمعرضك",
-    // GPS
     gps_required_msg: "موقعك ضروري لإتمام التسجيل",
     gps_request_btn: "📍 السماح بالموقع",
     gps_getting: "جاري تحديد موقعك...",
     gps_got: "✅ تم تحديد الموقع",
     gps_denied: "❌ ما أعطيتيش الإذن للموقع. الموقع ضروري للتسجيل.",
-    gps_error: "❌ مشكل في تحديد الموقع، عاود المحاولة",
-    gps_search_getting: "📍 جاري تحديد موقعك لحساب المسافات...",
+    gps_search_getting: "📍 جاري تحديد موقعك...",
     km_away: "كم",
     no_gps: "الموقع غير محدد",
-    // Ratings
     rate_title: "كيف كانت الخدمة؟",
     review_placeholder: "رأيك (اختياري)...",
     submit_rating: "إرسال التقييم",
@@ -60,6 +65,16 @@ const translations = {
     must_contact: "خاصك تتصل أولا بالحرفي قبل التقييم",
     no_stars: "اختر عدد النجوم",
     reviews_count: "تقييم",
+    reported: "تم الإبلاغ عن هذا التقييم",
+    privacy_title: "🔒 سياسة الخصوصية",
+    privacy_link: "🔒 الخصوصية",
+    delete_data_title: "حذف بياناتي",
+    delete_data_desc: "حذف جميع تقييماتك وسجل اتصالاتك بشكل نهائي",
+    delete_data_btn: "🗑️ حذف نهائي",
+    delete_data_confirm: "هل أنت متأكد؟ ستحذف جميع بياناتك بشكل لا رجعة فيه.",
+    delete_data_done: "✅ تم حذف جميع بياناتك.",
+    contact_loading: "جاري الاتصال...",
+    rate_limit_reg: "تجاوزت الحد المسموح به للتسجيل. حاول غداً.",
   },
   fr: {
     title: "🔧 Artisans du Maroc",
@@ -73,12 +88,20 @@ const translations = {
     verify_title: "Vérifiez votre compte ✅",
     verify_desc: "Photo CIN + selfie avec CIN",
     submit_verify: "Envoyer pour vérification",
-    admin_title: "Demandes de vérification",
+    admin_title: "Panneau Admin",
+    admin_pass_placeholder: "Mot de passe...",
+    admin_login_btn: "Connexion",
+    admin_wrong_pass: "❌ Mot de passe incorrect",
+    admin_requests_title: "Demandes de vérification",
+    view_logs_btn: "📋 Journal",
+    admin_logs_title: "Journal des actions",
     tab_search: "🔍 Chercher", tab_register: "➕ Inscription", tab_admin: "🔐 Admin",
     verified: "✅ Vérifié", trusted: "Artisan de confiance",
+    contact_via_app: "📞 Contacter via l'app",
     call: "📞 Appeler", whatsapp: "💬 WhatsApp",
     view_gallery: "📸 Travaux", hide_gallery: "🔼 Masquer",
     job_done: "✅ Travail terminé",
+    report_review: "🚩 Signaler",
     no_craftsmen: "Aucun artisan trouvé",
     fill_all: "Remplissez tous les champs",
     registered: "Inscription réussie!",
@@ -93,18 +116,17 @@ const translations = {
     add_video_title: "Ajouter une vidéo",
     photo_caption_placeholder: "Description (optionnel)",
     video_url_placeholder: "Lien YouTube ou vidéo...",
-    video_caption_placeholder: "Description vidéo (optionnel)",
+    video_caption_placeholder: "Description (optionnel)",
     upload_photo_btn: "Uploader", add_video_btn: "Ajouter vidéo",
     uploading: "Téléversement...",
     photo_added: "Photo ajoutée!", video_added: "Vidéo ajoutée!",
     invalid_video: "Lien invalide",
     media_section_title: "🖼️ Ajoutez photos & vidéos",
-    gps_required_msg: "Votre localisation est requise pour l'inscription",
+    gps_required_msg: "Votre localisation est requise",
     gps_request_btn: "📍 Autoriser la localisation",
     gps_getting: "Localisation en cours...",
     gps_got: "✅ Localisation obtenue",
-    gps_denied: "❌ Localisation refusée. Elle est obligatoire pour s'inscrire.",
-    gps_error: "❌ Erreur de localisation, réessayez",
+    gps_denied: "❌ Localisation refusée. Obligatoire pour s'inscrire.",
     gps_search_getting: "📍 Localisation en cours...",
     km_away: "km",
     no_gps: "Position inconnue",
@@ -116,6 +138,16 @@ const translations = {
     must_contact: "Vous devez d'abord contacter l'artisan",
     no_stars: "Sélectionnez une note",
     reviews_count: "avis",
+    reported: "Avis signalé",
+    privacy_title: "🔒 Politique de confidentialité",
+    privacy_link: "🔒 Confidentialité",
+    delete_data_title: "Supprimer mes données",
+    delete_data_desc: "Supprimer définitivement vos avis et l'historique des contacts",
+    delete_data_btn: "🗑️ Supprimer définitivement",
+    delete_data_confirm: "Êtes-vous sûr? Toutes vos données seront supprimées.",
+    delete_data_done: "✅ Toutes vos données ont été supprimées.",
+    contact_loading: "Connexion...",
+    rate_limit_reg: "Limite d'inscription atteinte. Réessayez demain.",
   },
   en: {
     title: "🔧 Morocco Craftsmen",
@@ -129,12 +161,20 @@ const translations = {
     verify_title: "Verify Account ✅ Get More Clients",
     verify_desc: "Photo of National ID + selfie with ID",
     submit_verify: "Send for Verification",
-    admin_title: "Verification Requests",
+    admin_title: "Admin Panel",
+    admin_pass_placeholder: "Password...",
+    admin_login_btn: "Login",
+    admin_wrong_pass: "❌ Wrong password",
+    admin_requests_title: "Verification Requests",
+    view_logs_btn: "📋 Audit Log",
+    admin_logs_title: "Action Log",
     tab_search: "🔍 Search", tab_register: "➕ Register", tab_admin: "🔐 Admin",
     verified: "✅ Verified", trusted: "Trusted Craftsman",
+    contact_via_app: "📞 Contact via App",
     call: "📞 Call", whatsapp: "💬 WhatsApp",
     view_gallery: "📸 Work", hide_gallery: "🔼 Hide",
     job_done: "✅ Job Done",
+    report_review: "🚩 Report",
     no_craftsmen: "No craftsmen found",
     fill_all: "Please fill all fields",
     registered: "Registered successfully!",
@@ -155,13 +195,12 @@ const translations = {
     photo_added: "Photo added!", video_added: "Video added!",
     invalid_video: "Invalid link",
     media_section_title: "🖼️ Add photos & videos to your gallery",
-    gps_required_msg: "Your location is required to complete registration",
+    gps_required_msg: "Your location is required to register",
     gps_request_btn: "📍 Allow Location",
     gps_getting: "Getting your location...",
     gps_got: "✅ Location captured",
-    gps_denied: "❌ Location denied. It is required to register.",
-    gps_error: "❌ Location error, please try again",
-    gps_search_getting: "📍 Getting your location to calculate distances...",
+    gps_denied: "❌ Location denied. Required to register.",
+    gps_search_getting: "📍 Getting your location...",
     km_away: "km away",
     no_gps: "Location unknown",
     rate_title: "How was the service?",
@@ -172,36 +211,77 @@ const translations = {
     must_contact: "You must contact the craftsman first before rating",
     no_stars: "Please select a star rating",
     reviews_count: "reviews",
+    reported: "Review reported",
+    privacy_title: "🔒 Privacy Policy",
+    privacy_link: "🔒 Privacy",
+    delete_data_title: "Delete My Data",
+    delete_data_desc: "Permanently delete all your ratings and contact history",
+    delete_data_btn: "🗑️ Delete Permanently",
+    delete_data_confirm: "Are you sure? All your data will be deleted permanently.",
+    delete_data_done: "✅ All your data has been deleted.",
+    contact_loading: "Connecting...",
+    rate_limit_reg: "Registration limit reached. Try again tomorrow.",
   },
 };
 
-// ── State ─────────────────────────────────────────────────────
+const privacyText = {
+  ar: `
+    <p><strong>حرفيين المغرب (Hrafi)</strong> يحترم خصوصيتك.</p>
+    <ul>
+      <li>📵 <strong>أرقام الهاتف مخفية</strong> — لا تظهر للعموم، فقط عند الاتصال المباشر عبر التطبيق.</li>
+      <li>📍 <strong>موقعك مدوّر</strong> — نحفظ موقعك بدقة ~1كم فقط، لا نعرف عنوانك الدقيق.</li>
+      <li>🚫 <strong>لا نبيع بياناتك</strong> أبداً لأي طرف ثالث.</li>
+      <li>🔒 <strong>البيانات مشفرة</strong> أثناء النقل عبر HTTPS.</li>
+      <li>🗑️ يمكنك <strong>حذف بياناتك</strong> في أي وقت من هذه الصفحة.</li>
+      <li>📋 جميع إجراءات الإدارة <strong>مسجلة</strong> لضمان الشفافية.</li>
+    </ul>
+  `,
+  fr: `
+    <p><strong>Hrafi - Artisans du Maroc</strong> respecte votre vie privée.</p>
+    <ul>
+      <li>📵 <strong>Numéros masqués</strong> — jamais affichés publiquement.</li>
+      <li>📍 <strong>Position arrondie</strong> à ~1km pour votre confidentialité.</li>
+      <li>🚫 <strong>Nous ne vendons jamais vos données</strong> à des tiers.</li>
+      <li>🔒 Données chiffrées via <strong>HTTPS</strong>.</li>
+      <li>🗑️ Vous pouvez <strong>supprimer vos données</strong> à tout moment.</li>
+      <li>📋 Toutes les actions admin sont <strong>journalisées</strong>.</li>
+    </ul>
+  `,
+  en: `
+    <p><strong>Hrafi - Morocco Craftsmen</strong> respects your privacy.</p>
+    <ul>
+      <li>📵 <strong>Phone numbers are hidden</strong> — never shown publicly, only used when you call via the app.</li>
+      <li>📍 <strong>Location rounded</strong> to ~1km — we never store your exact address.</li>
+      <li>🚫 <strong>We never sell your data</strong> to any third party.</li>
+      <li>🔒 All data is encrypted in transit via <strong>HTTPS</strong>.</li>
+      <li>🗑️ You can <strong>delete all your data</strong> at any time from this page.</li>
+      <li>📋 All admin actions are <strong>logged</strong> for accountability.</li>
+    </ul>
+  `,
+};
+
+// ── State ─────────────────────────────────────────────────────────────────────
 
 let currentLang = localStorage.getItem("lang") || "ar";
 
-// Customer UUID (persisted, no-auth identity)
 let customerId = localStorage.getItem("customerId");
 if (!customerId) {
   customerId = crypto.randomUUID();
   localStorage.setItem("customerId", customerId);
 }
 
-// GPS state
 let userLat = null;
 let userLng = null;
 let craftsmanRegLat = null;
 let craftsmanRegLng = null;
-
-// Sort state
 let currentSort = "default";
 let lastCraftsmenData = [];
-
-// Rating state
 let selectedStars = 0;
+let adminToken = sessionStorage.getItem("adminToken");
 
-function t(key) { return translations[currentLang][key] || key; }
+function t(key) { return translations[currentLang]?.[key] ?? key; }
 
-// ── Language ──────────────────────────────────────────────────
+// ── Language ──────────────────────────────────────────────────────────────────
 
 function changeLang(lang) {
   currentLang = lang;
@@ -216,7 +296,7 @@ function changeLang(lang) {
   });
   document.getElementById("langSelect").value = lang;
   displayCraftsmen();
-  showPending();
+  if (adminToken) showPending();
 }
 window.changeLang = changeLang;
 
@@ -226,19 +306,67 @@ function showPage(pageId, btn) {
   document.getElementById(pageId).classList.add("active");
   btn.classList.add("active");
   if (pageId === "searchPage") displayCraftsmen();
-  if (pageId === "adminPage") showPending();
+  if (pageId === "adminPage" && adminToken) showPending();
 }
 window.showPage = showPage;
 
-// ── GPS ───────────────────────────────────────────────────────
+// ── Admin Auth ────────────────────────────────────────────────────────────────
+
+async function verifyAdmin() {
+  const pass = document.getElementById("adminPassInput").value;
+  const errEl = document.getElementById("adminPassError");
+  errEl.style.display = "none";
+
+  const res = await fetch(`${API_BASE}/admin/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password: pass }),
+  });
+
+  if (!res.ok) {
+    errEl.style.display = "block";
+    return;
+  }
+
+  adminToken = pass;
+  sessionStorage.setItem("adminToken", pass);
+  document.getElementById("adminGate").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+  showPending();
+}
+window.verifyAdmin = verifyAdmin;
+
+async function showAdminLogs() {
+  const card = document.getElementById("adminLogsCard");
+  const list = document.getElementById("adminLogsList");
+  card.style.display = "block";
+  list.innerHTML = `<p class="loading">${t("loading")}</p>`;
+
+  const res = await fetch(`${API_BASE}/admin/logs?password=${encodeURIComponent(adminToken)}`);
+  if (!res.ok) { list.innerHTML = `<p class="error-msg">${t("error")}</p>`; return; }
+  const logs = await res.json();
+
+  list.innerHTML = logs.length
+    ? logs.map((l) => `
+        <div class="log-entry">
+          <span class="log-action log-action--${l.action}">${l.action.toUpperCase()}</span>
+          <span class="log-detail">${l.details ?? ""}</span>
+          <span class="log-time">${new Date(l.createdAt).toLocaleString()}</span>
+          <span class="log-ip">${l.adminIp}</span>
+        </div>
+      `).join("")
+    : `<p style="color:#888;font-size:14px">${t("no_requests")}</p>`;
+}
+window.showAdminLogs = showAdminLogs;
+
+// ── GPS ───────────────────────────────────────────────────────────────────────
 
 function haversine(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLng = (lng2 - lng1) * Math.PI / 180;
   const a = Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLng / 2) ** 2;
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
@@ -255,14 +383,13 @@ async function requestRegistrationGPS() {
   btn.disabled = true;
 
   try {
-    await new Promise((resolve, reject) => {
+    const pos = await new Promise((resolve, reject) =>
       navigator.geolocation.getCurrentPosition(resolve, reject, {
-        enableHighAccuracy: true, timeout: 15000, maximumAge: 0
-      });
-    }).then((pos) => {
-      craftsmanRegLat = pos.coords.latitude;
-      craftsmanRegLng = pos.coords.longitude;
-    });
+        enableHighAccuracy: true, timeout: 15000, maximumAge: 0,
+      })
+    );
+    craftsmanRegLat = pos.coords.latitude;
+    craftsmanRegLng = pos.coords.longitude;
     statusEl.textContent = t("gps_got");
     statusEl.className = "gps-status gps-status--success";
     document.getElementById("gpsBlock").style.display = "none";
@@ -283,14 +410,13 @@ async function tryGetUserGPS() {
   statusEl.textContent = t("gps_search_getting");
   statusEl.className = "gps-status gps-status--loading";
   try {
-    await new Promise((resolve, reject) => {
+    const pos = await new Promise((resolve, reject) =>
       navigator.geolocation.getCurrentPosition(resolve, reject, {
-        enableHighAccuracy: false, timeout: 8000, maximumAge: 60000
-      });
-    }).then((pos) => {
-      userLat = pos.coords.latitude;
-      userLng = pos.coords.longitude;
-    });
+        enableHighAccuracy: false, timeout: 8000, maximumAge: 60000,
+      })
+    );
+    userLat = pos.coords.latitude;
+    userLng = pos.coords.longitude;
     statusEl.style.display = "none";
     return true;
   } catch {
@@ -299,7 +425,7 @@ async function tryGetUserGPS() {
   }
 }
 
-// ── Sort ──────────────────────────────────────────────────────
+// ── Sort ──────────────────────────────────────────────────────────────────────
 
 function setSort(mode, btn) {
   currentSort = mode;
@@ -323,26 +449,24 @@ async function sortAndRender(craftsmen) {
         haversine(userLat, userLng, b.lat, b.lng)
       );
   }
-  // default: verified first
   return [...craftsmen].sort((a, b) => Number(b.verified) - Number(a.verified));
 }
 
-// ── Stars helpers ─────────────────────────────────────────────
+// ── Stars helpers ─────────────────────────────────────────────────────────────
 
 function renderStars(avg, count) {
-  if (!count || count === 0) return "";
-  const full = Math.round(Number(avg) || 0);
-  const stars = "★".repeat(full) + "☆".repeat(5 - full);
+  if (!count || Number(count) === 0) return "";
+  const n = Math.round(Number(avg) || 0);
+  const stars = "★".repeat(n) + "☆".repeat(5 - n);
   return `<span class="rating-display">${stars} <small>${Number(avg).toFixed(1)} (${count} ${t("reviews_count")})</small></span>`;
 }
 
-// ── Craftsmen list ────────────────────────────────────────────
+// ── Craftsmen list ────────────────────────────────────────────────────────────
 
 async function displayCraftsmen() {
   const list = document.getElementById("craftsmenList");
   const search = document.getElementById("searchInput").value;
   const city = document.getElementById("cityFilter").value;
-
   list.innerHTML = `<p class="loading">${t("loading")}</p>`;
 
   const params = new URLSearchParams();
@@ -353,9 +477,7 @@ async function displayCraftsmen() {
   if (!res.ok) { list.innerHTML = `<p class="error-msg">${t("error")}</p>`; return; }
   lastCraftsmenData = await res.json();
 
-  if (currentSort === "nearest" && userLat === null) {
-    await tryGetUserGPS();
-  }
+  if (currentSort === "nearest" && userLat === null) await tryGetUserGPS();
   renderCraftsmen(lastCraftsmenData);
 }
 window.searchCraftsmen = displayCraftsmen;
@@ -381,11 +503,11 @@ async function renderCraftsmen(craftsmen) {
             ${renderStars(c.avgRating, Number(c.reviewCount))}
             ${c.verified ? `<span class="badge">${t("trusted")}</span>` : ""}
             <div class="craftsman-actions">
-              <button class="btn-call btn-inline" onclick="trackContact(${c.id},'call','tel:${c.phone}')">${t("call")}</button>
-              <button class="btn-whatsapp btn-inline" onclick="trackContact(${c.id},'whatsapp','https://wa.me/212${c.phone.substring(1)}')">${t("whatsapp")}</button>
+              <button class="btn-call btn-inline" onclick="contactCraftsman(${c.id},'call')">${t("call")}</button>
+              <button class="btn-whatsapp btn-inline" onclick="contactCraftsman(${c.id},'whatsapp')">${t("whatsapp")}</button>
               <button class="btn-gallery btn-inline" id="gallery-btn-${c.id}" onclick="toggleGallery(${c.id}, this)">${t("view_gallery")}</button>
               ${hasContacted && !hasRated
-                ? `<button class="btn-jobdone btn-inline" onclick="openRatingModal(${c.id},'${encodeURIComponent(c.name)}')">${t("job_done")}</button>`
+                ? `<button class="btn-jobdone btn-inline" onclick="openRatingModal(${c.id})">${t("job_done")}</button>`
                 : ""}
             </div>
           </div>
@@ -396,31 +518,36 @@ async function renderCraftsmen(craftsmen) {
   }).join("") || `<p style="text-align:center;padding:20px">${t("no_craftsmen")}</p>`;
 }
 
-// ── Contact tracking ──────────────────────────────────────────
+// ── Contact (phone hidden, revealed on demand) ────────────────────────────────
 
-async function trackContact(craftsmanId, type, url) {
+async function contactCraftsman(craftsmanId, type) {
   localStorage.setItem(`contacted_${craftsmanId}`, "true");
-  fetch(`${API_BASE}/craftsmen/${craftsmanId}/contacts`, {
+
+  const res = await fetch(`${API_BASE}/craftsmen/${craftsmanId}/contact-info`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ customerId, contactType: type }),
-  }).catch(() => {});
+  });
+
+  if (!res.ok) { alert(t("error")); return; }
+  const { phone } = await res.json();
+
   if (type === "call") {
-    window.location.href = url;
+    window.location.href = `tel:${phone}`;
   } else {
-    window.open(url, "_blank");
+    const intl = phone.startsWith("0") ? `212${phone.substring(1)}` : phone;
+    window.open(`https://wa.me/${intl}`, "_blank");
   }
-  // Re-render to show Job Done button
-  setTimeout(() => renderCraftsmen(lastCraftsmenData), 300);
+
+  setTimeout(() => renderCraftsmen(lastCraftsmenData), 400);
 }
-window.trackContact = trackContact;
+window.contactCraftsman = contactCraftsman;
 
-// ── Rating modal ──────────────────────────────────────────────
+// ── Rating modal ──────────────────────────────────────────────────────────────
 
-function openRatingModal(craftsmanId, encodedName) {
+function openRatingModal(craftsmanId) {
   selectedStars = 0;
   document.getElementById("ratingCraftsmanId").value = craftsmanId;
-  document.getElementById("ratingModalTitle").textContent = t("rate_title");
   document.getElementById("ratingReview").value = "";
   document.querySelectorAll(".star").forEach((s) => s.classList.remove("star--active"));
   document.getElementById("ratingModal").style.display = "flex";
@@ -463,14 +590,48 @@ async function submitRating() {
   alert(t("rating_thanks"));
   closeRatingModal();
 
-  // Refresh list to update stars
-  const params = new URLSearchParams();
-  const res2 = await fetch(`${API_BASE}/craftsmen?${params}`);
+  const res2 = await fetch(`${API_BASE}/craftsmen`);
   if (res2.ok) { lastCraftsmenData = await res2.json(); renderCraftsmen(lastCraftsmenData); }
 }
 window.submitRating = submitRating;
 
-// ── Gallery ───────────────────────────────────────────────────
+// ── Privacy modal ─────────────────────────────────────────────────────────────
+
+function openPrivacyModal() {
+  document.getElementById("privacyContent").innerHTML = privacyText[currentLang] || privacyText.en;
+  document.getElementById("privacyModal").style.display = "flex";
+}
+window.openPrivacyModal = openPrivacyModal;
+
+function closePrivacyModal() {
+  document.getElementById("privacyModal").style.display = "none";
+}
+window.closePrivacyModal = closePrivacyModal;
+
+async function deleteMyData() {
+  if (!confirm(t("delete_data_confirm"))) return;
+
+  const res = await fetch(`${API_BASE}/my-data`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ customerId }),
+  });
+
+  if (!res.ok) { alert(t("error")); return; }
+
+  // Clear localStorage flags
+  Object.keys(localStorage).filter((k) => k.startsWith("contacted_") || k.startsWith("rated_")).forEach((k) => localStorage.removeItem(k));
+
+  // Reset customer ID so a fresh identity is generated on reload
+  localStorage.removeItem("customerId");
+
+  alert(t("delete_data_done"));
+  closePrivacyModal();
+  location.reload();
+}
+window.deleteMyData = deleteMyData;
+
+// ── Gallery ───────────────────────────────────────────────────────────────────
 
 function getYoutubeId(url) {
   const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
@@ -532,18 +693,16 @@ function closeLightbox() {
 }
 window.closeLightbox = closeLightbox;
 
-// ── Register ──────────────────────────────────────────────────
+// ── Register ──────────────────────────────────────────────────────────────────
 
 async function registerCraftsman() {
-  const name = document.getElementById("regName").value;
+  const name = document.getElementById("regName").value.trim();
   const job = document.getElementById("regJob").value;
   const city = document.getElementById("regCity").value;
-  const phone = document.getElementById("regPhone").value;
+  const phone = document.getElementById("regPhone").value.trim();
 
   if (!name || !job || !city || !phone) { alert(t("fill_all")); return; }
-  if (craftsmanRegLat == null || craftsmanRegLng == null) {
-    alert(t("gps_denied")); return;
-  }
+  if (craftsmanRegLat == null || craftsmanRegLng == null) { alert(t("gps_denied")); return; }
 
   const btn = document.getElementById("registerBtn");
   btn.disabled = true;
@@ -555,6 +714,8 @@ async function registerCraftsman() {
   });
 
   btn.disabled = false;
+
+  if (res.status === 429) { alert(t("rate_limit_reg")); return; }
   if (!res.ok) { alert(t("error")); return; }
 
   const craftsman = await res.json();
@@ -565,7 +726,7 @@ async function registerCraftsman() {
 }
 window.registerCraftsman = registerCraftsman;
 
-// ── Photo/video upload ────────────────────────────────────────
+// ── Photo/video upload ────────────────────────────────────────────────────────
 
 async function uploadWorkPhoto() {
   const craftsmanId = document.getElementById("mediaCraftsmanId").value;
@@ -618,7 +779,7 @@ async function refreshMediaPreview(craftsmanId) {
     : `<p class="gallery-empty">${t("gallery_empty")}</p>`;
 }
 
-// ── Verification ──────────────────────────────────────────────
+// ── Verification ──────────────────────────────────────────────────────────────
 
 async function submitVerification() {
   const craftsmanId = document.getElementById("mediaCraftsmanId").value;
@@ -634,12 +795,22 @@ async function submitVerification() {
 }
 window.submitVerification = submitVerification;
 
-// ── Admin ─────────────────────────────────────────────────────
+// ── Admin ─────────────────────────────────────────────────────────────────────
 
 async function showPending() {
+  if (!adminToken) return;
   const list = document.getElementById("pendingList");
+  if (!list) return;
   list.innerHTML = `<p class="loading">${t("loading")}</p>`;
-  const res = await fetch(`${API_BASE}/craftsmen/pending`);
+  const res = await fetch(`${API_BASE}/craftsmen/pending`, {
+    headers: { "x-admin-token": adminToken },
+  });
+  if (res.status === 401) {
+    adminToken = null; sessionStorage.removeItem("adminToken");
+    document.getElementById("adminGate").style.display = "block";
+    document.getElementById("adminPanel").style.display = "none";
+    return;
+  }
   if (!res.ok) { list.innerHTML = `<p class="error-msg">${t("error")}</p>`; return; }
   const pending = await res.json();
   list.innerHTML = pending.map((c) => `
@@ -655,17 +826,23 @@ async function showPending() {
 }
 
 async function approveCraftsman(id) {
-  await fetch(`${API_BASE}/craftsmen/${id}/approve`, { method: "POST" });
+  await fetch(`${API_BASE}/craftsmen/${id}/approve`, {
+    method: "POST",
+    headers: { "x-admin-token": adminToken },
+  });
   alert(t("verify_success")); showPending();
 }
 async function rejectCraftsman(id) {
-  await fetch(`${API_BASE}/craftsmen/${id}/reject`, { method: "POST" });
+  await fetch(`${API_BASE}/craftsmen/${id}/reject`, {
+    method: "POST",
+    headers: { "x-admin-token": adminToken },
+  });
   showPending();
 }
 window.approveCraftsman = approveCraftsman;
 window.rejectCraftsman = rejectCraftsman;
 
-// ── Init ──────────────────────────────────────────────────────
+// ── Init ──────────────────────────────────────────────────────────────────────
 
 document.getElementById("lightbox").addEventListener("click", (e) => {
   if (e.target === document.getElementById("lightbox")) closeLightbox();
@@ -673,5 +850,14 @@ document.getElementById("lightbox").addEventListener("click", (e) => {
 document.getElementById("ratingModal").addEventListener("click", (e) => {
   if (e.target === document.getElementById("ratingModal")) closeRatingModal();
 });
+document.getElementById("privacyModal").addEventListener("click", (e) => {
+  if (e.target === document.getElementById("privacyModal")) closePrivacyModal();
+});
+
+// Restore admin session if already logged in
+if (adminToken) {
+  document.getElementById("adminGate").style.display = "none";
+  document.getElementById("adminPanel").style.display = "block";
+}
 
 changeLang(currentLang);

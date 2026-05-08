@@ -46,15 +46,12 @@
 <div id="registerPage" class="page">
   <div class="card">
     <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
-
-    <!-- GPS block -->
     <div class="gps-block" id="gpsBlock">
       <div class="gps-icon">📍</div>
-      <p data-translate="gps_required_msg">موقعك مطلوب لإتمام التسجيل</p>
-      <button id="gpsRequestBtn" onclick="requestRegistrationGPS()" data-translate="gps_request_btn">السماح بالموقع</button>
+      <p data-translate="gps_required_msg">موقعك ضروري لإتمام التسجيل</p>
+      <button id="gpsRequestBtn" onclick="requestRegistrationGPS()" data-translate="gps_request_btn">📍 السماح بالموقع</button>
       <div id="gpsRegStatus" class="gps-status"></div>
     </div>
-
     <div id="registerForm" style="display:none">
       <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
       <select id="regJob">
@@ -76,7 +73,6 @@
     </div>
   </div>
 
-  <!-- Media Upload (shown after registration) -->
   <div class="card" id="mediaSection" style="display:none;">
     <input type="hidden" id="mediaCraftsmanId">
     <h3 data-translate="media_section_title">🖼️ زيد صور وفيديوهات لمعرضك</h3>
@@ -95,7 +91,6 @@
     <div id="mediaPreview"></div>
   </div>
 
-  <!-- Verification -->
   <div class="card" id="verifySection" style="display:none;">
     <h3 data-translate="verify_title">وثق حسابك ✅ و جيب زبناء كثر</h3>
     <p data-translate="verify_desc">صور البطاقة الوطنية + سيلفي مع البطاقة</p>
@@ -107,9 +102,29 @@
 
 <!-- ── Admin Page ── -->
 <div id="adminPage" class="page">
-  <div class="card">
-    <h3 data-translate="admin_title">طلبات التوثيق</h3>
-    <div id="pendingList"></div>
+  <!-- Admin password gate -->
+  <div class="card" id="adminGate">
+    <div style="text-align:center;padding:10px 0">
+      <div style="font-size:40px;margin-bottom:8px">🔐</div>
+      <h3 data-translate="admin_title" style="margin-bottom:16px">لوحة الأدمن</h3>
+      <input type="password" id="adminPassInput" data-translate-placeholder="admin_pass_placeholder" placeholder="كلمة السر..." style="max-width:280px">
+      <button onclick="verifyAdmin()" style="max-width:280px" data-translate="admin_login_btn">دخول</button>
+      <p id="adminPassError" class="error-msg" style="display:none" data-translate="admin_wrong_pass">كلمة السر غلط</p>
+    </div>
+  </div>
+  <!-- Admin panel (shown after auth) -->
+  <div id="adminPanel" style="display:none">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 data-translate="admin_requests_title">طلبات التوثيق</h3>
+        <button class="btn-inline btn-secondary" onclick="showAdminLogs()" data-translate="view_logs_btn" style="background:#475569">📋 السجل</button>
+      </div>
+      <div id="pendingList"></div>
+    </div>
+    <div class="card" id="adminLogsCard" style="display:none">
+      <h3 data-translate="admin_logs_title" style="margin-bottom:12px">سجل الإجراءات</h3>
+      <div id="adminLogsList"></div>
+    </div>
   </div>
 </div>
 
@@ -117,7 +132,7 @@
 <div id="ratingModal" class="modal-overlay" style="display:none">
   <div class="modal-box">
     <button class="modal-close" onclick="closeRatingModal()">✕</button>
-    <h3 id="ratingModalTitle" data-translate="rate_title">كيف كانت الخدمة؟</h3>
+    <h3 data-translate="rate_title">كيف كانت الخدمة؟</h3>
     <div class="star-picker" id="starPicker">
       <span class="star" data-v="1" onclick="selectStar(1)">★</span>
       <span class="star" data-v="2" onclick="selectStar(2)">★</span>
@@ -125,9 +140,23 @@
       <span class="star" data-v="4" onclick="selectStar(4)">★</span>
       <span class="star" data-v="5" onclick="selectStar(5)">★</span>
     </div>
-    <textarea id="ratingReview" data-translate-placeholder="review_placeholder" placeholder="رأيك (اختياري)..." rows="3"></textarea>
+    <textarea id="ratingReview" data-translate-placeholder="review_placeholder" placeholder="رأيك (اختياري)..."></textarea>
     <button id="submitRatingBtn" onclick="submitRating()" data-translate="submit_rating">إرسال التقييم</button>
     <input type="hidden" id="ratingCraftsmanId">
+  </div>
+</div>
+
+<!-- ── Privacy Modal ── -->
+<div id="privacyModal" class="modal-overlay" style="display:none">
+  <div class="modal-box modal-box--wide">
+    <button class="modal-close" onclick="closePrivacyModal()">✕</button>
+    <h3 data-translate="privacy_title" style="margin-bottom:16px">🔒 سياسة الخصوصية</h3>
+    <div class="privacy-content" id="privacyContent"></div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e8f0">
+      <h4 data-translate="delete_data_title" style="margin-bottom:8px;color:#dc2626">🗑️ حذف بياناتي</h4>
+      <p data-translate="delete_data_desc" style="font-size:13px;color:#64748b;margin-bottom:12px">حذف جميع تقييماتك وسجل اتصالاتك بشكل نهائي</p>
+      <button onclick="deleteMyData()" style="background:#dc2626;max-width:220px" data-translate="delete_data_btn">حذف بياناتي نهائياً</button>
+    </div>
   </div>
 </div>
 
@@ -136,6 +165,11 @@
   <div id="lightboxContent">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   </div>
+</div>
+
+<!-- ── Footer privacy link ── -->
+<div class="privacy-footer">
+  <button class="btn-privacy-link" onclick="openPrivacyModal()" data-translate="privacy_link">🔒 سياسة الخصوصية</button>
 </div>
 
 <div class="tabs">
