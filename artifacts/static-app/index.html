@@ -20,50 +20,66 @@
   <span data-translate="title">🔧 حرفيين المغرب</span>
 </div>
 
-<!-- Search Page -->
+<!-- ── Search Page ── -->
 <div id="searchPage" class="page active">
   <div class="card">
     <input type="text" id="searchInput" data-translate-placeholder="search_placeholder" placeholder="شنو خاصك؟ بلومبي، كهربائي...">
     <select id="cityFilter">
-      <option value="" data-translate="all_cities">كل المدن</option>
+      <option value="">كل المدن</option>
       <option value="كازا">الدار البيضاء</option>
       <option value="الرباط">الرباط</option>
       <option value="فاس">فاس</option>
       <option value="مراكش">مراكش</option>
     </select>
     <button onclick="searchCraftsmen()" data-translate="search_btn">قلب</button>
+    <div class="sort-bar">
+      <button class="btn-sort btn-sort--active" id="sortDefault" onclick="setSort('default',this)" data-translate="sort_default">الافتراضي</button>
+      <button class="btn-sort" id="sortNearest" onclick="setSort('nearest',this)" data-translate="sort_nearest">📍 الأقرب</button>
+      <button class="btn-sort" id="sortRating" onclick="setSort('rating',this)" data-translate="sort_rating">⭐ الأعلى تقييم</button>
+    </div>
+    <div id="gpsSearchStatus" class="gps-status" style="display:none"></div>
   </div>
   <div id="craftsmenList"></div>
 </div>
 
-<!-- Register Page -->
+<!-- ── Register Page ── -->
 <div id="registerPage" class="page">
   <div class="card">
     <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
-    <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
-    <select id="regJob">
-      <option value="" data-translate="choose_job">اختر المهنة</option>
-      <option value="بلومبي">بلومبي</option>
-      <option value="كهربائي">كهربائي</option>
-      <option value="نجار">نجار</option>
-      <option value="صباغ">صباغ</option>
-    </select>
-    <select id="regCity">
-      <option value="" data-translate="choose_city">اختر المدينة</option>
-      <option value="كازا">الدار البيضاء</option>
-      <option value="الرباط">الرباط</option>
-      <option value="فاس">فاس</option>
-      <option value="مراكش">مراكش</option>
-    </select>
-    <input type="tel" id="regPhone" data-translate-placeholder="phone_placeholder" placeholder="رقم الهاتف...">
-    <button id="registerBtn" onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
+
+    <!-- GPS block -->
+    <div class="gps-block" id="gpsBlock">
+      <div class="gps-icon">📍</div>
+      <p data-translate="gps_required_msg">موقعك مطلوب لإتمام التسجيل</p>
+      <button id="gpsRequestBtn" onclick="requestRegistrationGPS()" data-translate="gps_request_btn">السماح بالموقع</button>
+      <div id="gpsRegStatus" class="gps-status"></div>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
+      <select id="regJob">
+        <option value="">اختر المهنة</option>
+        <option value="بلومبي">بلومبي</option>
+        <option value="كهربائي">كهربائي</option>
+        <option value="نجار">نجار</option>
+        <option value="صباغ">صباغ</option>
+      </select>
+      <select id="regCity">
+        <option value="">اختر المدينة</option>
+        <option value="كازا">الدار البيضاء</option>
+        <option value="الرباط">الرباط</option>
+        <option value="فاس">فاس</option>
+        <option value="مراكش">مراكش</option>
+      </select>
+      <input type="tel" id="regPhone" data-translate-placeholder="phone_placeholder" placeholder="رقم الهاتف...">
+      <button id="registerBtn" onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
+    </div>
   </div>
 
-  <!-- Media Upload Section (shown after registration) -->
+  <!-- Media Upload (shown after registration) -->
   <div class="card" id="mediaSection" style="display:none;">
     <input type="hidden" id="mediaCraftsmanId">
     <h3 data-translate="media_section_title">🖼️ زيد صور وفيديوهات لمعرضك</h3>
-
     <div class="media-upload-section">
       <h4 data-translate="add_photos_title">زيد صور ديال الأشغال</h4>
       <div class="upload-row">
@@ -71,17 +87,15 @@
         <button id="uploadPhotoBtn" onclick="uploadWorkPhoto()" data-translate="upload_photo_btn">رفع الصورة</button>
       </div>
       <input type="text" id="workPhotoCaption" data-translate-placeholder="photo_caption_placeholder" placeholder="وصف الصورة (اختياري)">
-
       <h4 data-translate="add_video_title" style="margin-top:16px">زيد فيديو ديال الأشغال</h4>
       <input type="url" id="videoUrlInput" data-translate-placeholder="video_url_placeholder" placeholder="رابط يوتيوب أو فيديو مباشر...">
       <input type="text" id="videoCaptionInput" data-translate-placeholder="video_caption_placeholder" placeholder="وصف الفيديو (اختياري)">
       <button onclick="addVideoLink()" data-translate="add_video_btn">زيد الفيديو</button>
     </div>
-
     <div id="mediaPreview"></div>
   </div>
 
-  <!-- Verification Section -->
+  <!-- Verification -->
   <div class="card" id="verifySection" style="display:none;">
     <h3 data-translate="verify_title">وثق حسابك ✅ و جيب زبناء كثر</h3>
     <p data-translate="verify_desc">صور البطاقة الوطنية + سيلفي مع البطاقة</p>
@@ -91,7 +105,7 @@
   </div>
 </div>
 
-<!-- Admin Page -->
+<!-- ── Admin Page ── -->
 <div id="adminPage" class="page">
   <div class="card">
     <h3 data-translate="admin_title">طلبات التوثيق</h3>
@@ -99,7 +113,25 @@
   </div>
 </div>
 
-<!-- Lightbox -->
+<!-- ── Rating Modal ── -->
+<div id="ratingModal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeRatingModal()">✕</button>
+    <h3 id="ratingModalTitle" data-translate="rate_title">كيف كانت الخدمة؟</h3>
+    <div class="star-picker" id="starPicker">
+      <span class="star" data-v="1" onclick="selectStar(1)">★</span>
+      <span class="star" data-v="2" onclick="selectStar(2)">★</span>
+      <span class="star" data-v="3" onclick="selectStar(3)">★</span>
+      <span class="star" data-v="4" onclick="selectStar(4)">★</span>
+      <span class="star" data-v="5" onclick="selectStar(5)">★</span>
+    </div>
+    <textarea id="ratingReview" data-translate-placeholder="review_placeholder" placeholder="رأيك (اختياري)..." rows="3"></textarea>
+    <button id="submitRatingBtn" onclick="submitRating()" data-translate="submit_rating">إرسال التقييم</button>
+    <input type="hidden" id="ratingCraftsmanId">
+  </div>
+</div>
+
+<!-- ── Lightbox ── -->
 <div id="lightbox">
   <div id="lightboxContent">
     <button class="lightbox-close" onclick="closeLightbox()">✕</button>
