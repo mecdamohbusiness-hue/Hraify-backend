@@ -1,6 +1,6 @@
-# [Project name]
+# Hrafi - حرفيين المغرب
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A directory app for Moroccan craftsmen — users can search for craftsmen by trade and city, register as a craftsman, and admins can verify craftsman profiles.
 
 ## Run & Operate
 
@@ -17,29 +17,39 @@ _Replace the heading above with the project's name, and this line with one sente
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
+- Frontend: Vanilla JS + Vite (static-app)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/db/src/schema/craftsmen.ts` — craftsmen table schema (source of truth)
+- `artifacts/api-server/src/routes/craftsmen.ts` — all craftsmen API routes
+- `artifacts/static-app/index.html` + `src/main.js` — Hrafi frontend (Arabic RTL, multilingual)
+
+## API Routes
+
+- `GET /api/craftsmen?search=&city=` — list craftsmen (sorted: verified first)
+- `POST /api/craftsmen` — register a new craftsman
+- `POST /api/craftsmen/:id/verify-request` — request verification
+- `GET /api/craftsmen/pending` — list pending verification requests
+- `POST /api/craftsmen/:id/approve` — admin: approve craftsman
+- `POST /api/craftsmen/:id/reject` — admin: reject request
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Contract-first API design via OpenAPI spec in `lib/api-spec`
+- Drizzle ORM for type-safe DB queries; schema lives in `lib/db`
+- Frontend uses vanilla JS (no framework) calling the REST API; no localStorage for craftsmen data
+- Craftsmen sorted with verified profiles first in search results
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Search craftsmen by trade (plumber, electrician, carpenter, painter) and city
+- Register as a craftsman with name, trade, city, and phone
+- Request account verification by uploading ID documents
+- Admin panel to approve or reject verification requests
+- Multilingual: Arabic (RTL), French, English
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Always run `pnpm --filter @workspace/db run push` after schema changes before restarting the API server

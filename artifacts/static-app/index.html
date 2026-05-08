@@ -1,88 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Static App</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/style.css" />
-  </head>
-  <body>
-    <header class="header">
-      <nav class="nav container">
-        <span class="logo">MyApp</span>
-        <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hrafi - حرفيين المغرب</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div class="header">
+  <div class="lang-switch">
+    <select id="langSelect" onchange="changeLang(this.value)">
+      <option value="ar">🇲🇦 العربية</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+    </select>
+  </div>
+  <span data-translate="title">🔧 حرفيين المغرب</span>
+</div>
 
-    <main>
-      <section id="home" class="hero">
-        <div class="container">
-          <h1 class="hero-title">Hello, World!</h1>
-          <p class="hero-subtitle">A clean HTML, CSS &amp; JavaScript boilerplate — ready for you to build on.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="cta-btn">Get Started</button>
-            <button class="btn btn-secondary" id="theme-toggle">Toggle Dark Mode</button>
-          </div>
-        </div>
-      </section>
+<div id="searchPage" class="page active">
+  <div class="card">
+    <input type="text" id="searchInput" data-translate-placeholder="search_placeholder" placeholder="شنو خاصك؟ بلومبي، كهربائي...">
+    <select id="cityFilter">
+      <option value="" data-translate="all_cities">كل المدن</option>
+      <option value="كازا">الدار البيضاء</option>
+      <option value="الرباط">الرباط</option>
+      <option value="فاس">فاس</option>
+      <option value="مراكش">مراكش</option>
+    </select>
+    <button onclick="searchCraftsmen()" data-translate="search_btn">قلب</button>
+  </div>
+  <div id="craftsmenList"></div>
+</div>
 
-      <section id="about" class="section">
-        <div class="container">
-          <h2 class="section-title">About</h2>
-          <div class="cards">
-            <div class="card">
-              <div class="card-icon">📄</div>
-              <h3>HTML</h3>
-              <p>Semantic markup that is accessible and easy to read.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">🎨</div>
-              <h3>CSS</h3>
-              <p>Clean custom properties, responsive layout, and dark mode support.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">⚡</div>
-              <h3>JavaScript</h3>
-              <p>Vanilla ES module JavaScript — no frameworks, no build step needed.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<div id="registerPage" class="page">
+  <div class="card">
+    <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
+    <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
+    <select id="regJob">
+      <option value="" data-translate="choose_job">اختر المهنة</option>
+      <option value="بلومبي" data-translate="plumber">بلومبي</option>
+      <option value="كهربائي" data-translate="electrician">كهربائي</option>
+      <option value="نجار" data-translate="carpenter">نجار</option>
+      <option value="صباغ" data-translate="painter">صباغ</option>
+    </select>
+    <select id="regCity">
+      <option value="" data-translate="choose_city">اختر المدينة</option>
+      <option value="كازا">الدار البيضاء</option>
+      <option value="الرباط">الرباط</option>
+      <option value="فاس">فاس</option>
+      <option value="مراكش">مراكش</option>
+    </select>
+    <input type="tel" id="regPhone" data-translate-placeholder="phone_placeholder" placeholder="رقم الهاتف...">
+    <button onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
+  </div>
+  <div class="card" id="verifySection" style="display:none;">
+    <h3 data-translate="verify_title">وثق حسابك ✅ و جيب زبناء كثر</h3>
+    <p data-translate="verify_desc">صور البطاقة الوطنية + سيلفي مع البطاقة</p>
+    <input type="file" id="idCard" accept="image/*">
+    <input type="file" id="selfie" accept="image/*">
+    <button onclick="submitVerification()" data-translate="submit_verify">صيفط للتوثيق</button>
+  </div>
+</div>
 
-      <section id="contact" class="section section-alt">
-        <div class="container">
-          <h2 class="section-title">Contact</h2>
-          <form class="form" id="contact-form">
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
-            </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required />
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Say something..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
-          </form>
-          <div class="toast" id="toast" aria-live="polite"></div>
-        </div>
-      </section>
-    </main>
+<div id="adminPage" class="page">
+  <div class="card">
+    <h3 data-translate="admin_title">طلبات التوثيق</h3>
+    <div id="pendingList"></div>
+  </div>
+</div>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; <span id="year"></span> MyApp. Built with plain HTML, CSS &amp; JS.</p>
-      </div>
-    </footer>
+<div class="tabs">
+  <button class="tab active" onclick="showPage('searchPage', this)" data-translate="tab_search">🔍 قلب</button>
+  <button class="tab" onclick="showPage('registerPage', this)" data-translate="tab_register">➕ تسجل</button>
+  <button class="tab" onclick="showPage('adminPage', this)" data-translate="tab_admin">🔐 أدمن</button>
+</div>
 
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>
