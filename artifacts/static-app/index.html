@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
+
 <div class="header">
   <div class="lang-switch">
     <select id="langSelect" onchange="changeLang(this.value)">
@@ -19,6 +20,7 @@
   <span data-translate="title">🔧 حرفيين المغرب</span>
 </div>
 
+<!-- Search Page -->
 <div id="searchPage" class="page active">
   <div class="card">
     <input type="text" id="searchInput" data-translate-placeholder="search_placeholder" placeholder="شنو خاصك؟ بلومبي، كهربائي...">
@@ -34,16 +36,17 @@
   <div id="craftsmenList"></div>
 </div>
 
+<!-- Register Page -->
 <div id="registerPage" class="page">
   <div class="card">
     <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
     <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
     <select id="regJob">
       <option value="" data-translate="choose_job">اختر المهنة</option>
-      <option value="بلومبي" data-translate="plumber">بلومبي</option>
-      <option value="كهربائي" data-translate="electrician">كهربائي</option>
-      <option value="نجار" data-translate="carpenter">نجار</option>
-      <option value="صباغ" data-translate="painter">صباغ</option>
+      <option value="بلومبي">بلومبي</option>
+      <option value="كهربائي">كهربائي</option>
+      <option value="نجار">نجار</option>
+      <option value="صباغ">صباغ</option>
     </select>
     <select id="regCity">
       <option value="" data-translate="choose_city">اختر المدينة</option>
@@ -53,8 +56,32 @@
       <option value="مراكش">مراكش</option>
     </select>
     <input type="tel" id="regPhone" data-translate-placeholder="phone_placeholder" placeholder="رقم الهاتف...">
-    <button onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
+    <button id="registerBtn" onclick="registerCraftsman()" data-translate="register_btn">تسجل</button>
   </div>
+
+  <!-- Media Upload Section (shown after registration) -->
+  <div class="card" id="mediaSection" style="display:none;">
+    <input type="hidden" id="mediaCraftsmanId">
+    <h3 data-translate="media_section_title">🖼️ زيد صور وفيديوهات لمعرضك</h3>
+
+    <div class="media-upload-section">
+      <h4 data-translate="add_photos_title">زيد صور ديال الأشغال</h4>
+      <div class="upload-row">
+        <input type="file" id="workPhotoInput" accept="image/*">
+        <button id="uploadPhotoBtn" onclick="uploadWorkPhoto()" data-translate="upload_photo_btn">رفع الصورة</button>
+      </div>
+      <input type="text" id="workPhotoCaption" data-translate-placeholder="photo_caption_placeholder" placeholder="وصف الصورة (اختياري)">
+
+      <h4 data-translate="add_video_title" style="margin-top:16px">زيد فيديو ديال الأشغال</h4>
+      <input type="url" id="videoUrlInput" data-translate-placeholder="video_url_placeholder" placeholder="رابط يوتيوب أو فيديو مباشر...">
+      <input type="text" id="videoCaptionInput" data-translate-placeholder="video_caption_placeholder" placeholder="وصف الفيديو (اختياري)">
+      <button onclick="addVideoLink()" data-translate="add_video_btn">زيد الفيديو</button>
+    </div>
+
+    <div id="mediaPreview"></div>
+  </div>
+
+  <!-- Verification Section -->
   <div class="card" id="verifySection" style="display:none;">
     <h3 data-translate="verify_title">وثق حسابك ✅ و جيب زبناء كثر</h3>
     <p data-translate="verify_desc">صور البطاقة الوطنية + سيلفي مع البطاقة</p>
@@ -64,10 +91,18 @@
   </div>
 </div>
 
+<!-- Admin Page -->
 <div id="adminPage" class="page">
   <div class="card">
     <h3 data-translate="admin_title">طلبات التوثيق</h3>
     <div id="pendingList"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <div id="lightboxContent">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
   </div>
 </div>
 
