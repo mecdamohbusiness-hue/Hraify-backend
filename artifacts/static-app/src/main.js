@@ -75,6 +75,15 @@ const translations = {
     load_more: "تحميل المزيد",
     page_info: "صفحة {page} من {total}",
     showing: "عرض {count} من {total} حرفي",
+    available_only: "متاح الآن فقط",
+    my_status_title: "📶 حالتي",
+    status_available: "🟢 متاح",
+    status_busy: "🟡 مشغول",
+    status_offline: "⚫ غير متاح",
+    status_updated: "✅ تم تحديث حالتك",
+    status_available_label: "متاح",
+    status_busy_label: "مشغول",
+    status_offline_label: "غير متاح",
   },
   fr: {
     title: "🔧 Artisans du Maroc",
@@ -148,6 +157,15 @@ const translations = {
     load_more: "Charger plus",
     page_info: "Page {page} sur {total}",
     showing: "{count} sur {total} artisans",
+    available_only: "Disponibles maintenant seulement",
+    my_status_title: "📶 Mon statut",
+    status_available: "🟢 Disponible",
+    status_busy: "🟡 Occupé",
+    status_offline: "⚫ Indisponible",
+    status_updated: "✅ Statut mis à jour",
+    status_available_label: "Disponible",
+    status_busy_label: "Occupé",
+    status_offline_label: "Indisponible",
   },
   en: {
     title: "🔧 Morocco Craftsmen",
@@ -221,6 +239,15 @@ const translations = {
     load_more: "Load More",
     page_info: "Page {page} of {total}",
     showing: "Showing {count} of {total} craftsmen",
+    available_only: "Available now only",
+    my_status_title: "📶 My Status",
+    status_available: "🟢 Available",
+    status_busy: "🟡 Busy",
+    status_offline: "⚫ Offline",
+    status_updated: "✅ Status updated",
+    status_available_label: "Available",
+    status_busy_label: "Busy",
+    status_offline_label: "Offline",
   },
 };
 
@@ -449,6 +476,18 @@ async function applySortToList(craftsmen) {
   return [...craftsmen].sort((a, b) => Number(b.verified) - Number(a.verified));
 }
 
+// ── Status badge ──────────────────────────────────────────────────────────────
+
+function renderStatusBadge(status) {
+  const labels = {
+    available: t("status_available_label"),
+    busy: t("status_busy_label"),
+    offline: t("status_offline_label"),
+  };
+  const label = labels[status] ?? labels.available;
+  return `<span class="status-dot status-dot--${status}"></span><span class="status-label status-label--${status}">${label}</span>`;
+}
+
 // ── Stars ─────────────────────────────────────────────────────────────────────
 
 function renderStars(avg, count) {
@@ -470,12 +509,14 @@ async function displayCraftsmen(page = 1, append = false) {
   const list = document.getElementById("craftsmenList");
   const search = document.getElementById("searchInput").value;
   const city = document.getElementById("cityFilter").value;
+  const availableOnly = document.getElementById("availableOnlyCheck")?.checked ?? false;
 
   if (!append) list.innerHTML = `<p class="loading">${t("loading")}</p>`;
 
   const params = new URLSearchParams();
   if (search) params.set("search", search);
   if (city) params.set("city", city);
+  if (availableOnly) params.set("availableOnly", "true");
   params.set("page", String(page));
   params.set("limit", String(PAGE_LIMIT));
 
@@ -511,12 +552,14 @@ async function renderCards(craftsmen) {
       ? `<span class="distance-badge">📍 ${formatDistance(haversine(userLat, userLng, c.lat, c.lng))}</span>`
       : (c.lat != null ? `<span class="distance-badge">📍 ${t("no_gps")}</span>` : "");
 
+    const statusHtml = renderStatusBadge(c.status ?? "available");
+
     return `
       <div class="card craftsman-card" data-id="${c.id}">
         <div class="craftsman">
           <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random" alt="" loading="lazy">
           <div class="craftsman-info">
-            <h4>${c.name} ${c.verified ? `<span class="verified">${t("verified")}</span>` : ""}</h4>
+            <h4>${c.name} ${c.verified ? `<span class="verified">${t("verified")}</span>` : ""} ${statusHtml}</h4>
             <p>${c.job} - ${c.city} ${distHtml}</p>
             ${renderStars(c.avgRating, Number(c.reviewCount))}
             ${c.verified ? `<span class="badge">${t("trusted")}</span>` : ""}
@@ -859,9 +902,15 @@ async function registerCraftsman() {
   if (res.status === 429) { alert(t("rate_limit_reg")); return; }
   if (!res.ok) { alert(t("error")); return; }
   const craftsman = await res.json();
+  // Persist ownership token — used to update availability status later
+  localStorage.setItem("myCraftsmanId", String(craftsman.id));
+  localStorage.setItem("myCraftsmanToken", craftsman.ownerToken ?? "");
+  localStorage.setItem("myCraftsmanName", craftsman.name ?? "");
+
   document.getElementById("mediaCraftsmanId").value = craftsman.id;
   document.getElementById("mediaSection").style.display = "block";
   document.getElementById("verifySection").style.display = "block";
+  initMyStatusPanel();
   alert(t("registered"));
 }
 window.registerCraftsman = registerCraftsman;
@@ -922,6 +971,61 @@ async function rejectCraftsman(id) {
 window.approveCraftsman = approveCraftsman;
 window.rejectCraftsman = rejectCraftsman;
 
+// ── My Availability panel ─────────────────────────────────────────────────────
+
+function initMyStatusPanel() {
+  const myId = localStorage.getItem("myCraftsmanId");
+  const myToken = localStorage.getItem("myCraftsmanToken");
+  const myName = localStorage.getItem("myCraftsmanName");
+  const card = document.getElementById("myStatusCard");
+  if (!myId || !myToken || !card) return;
+
+  card.style.display = "block";
+  const nameEl = document.getElementById("myStatusName");
+  if (nameEl && myName) nameEl.textContent = myName;
+
+  // Highlight the active status by fetching current value from API
+  fetch(`${API_BASE}/craftsmen?page=1&limit=50`)
+    .then((r) => r.json())
+    .then((json) => {
+      const me = (json.data ?? json).find((c) => String(c.id) === myId);
+      if (me) highlightStatusBtn(me.status ?? "available");
+    })
+    .catch(() => {});
+}
+
+function highlightStatusBtn(status) {
+  document.querySelectorAll(".status-btn").forEach((b) => b.classList.remove("active"));
+  const btn = document.querySelector(`.status-btn--${status}`);
+  if (btn) btn.classList.add("active");
+}
+
+async function setMyStatus(status) {
+  const myId = localStorage.getItem("myCraftsmanId");
+  const myToken = localStorage.getItem("myCraftsmanToken");
+  if (!myId || !myToken) return;
+
+  const res = await fetch(`${API_BASE}/craftsmen/${myId}/status`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ownerToken: myToken, status }),
+  });
+
+  const feedback = document.getElementById("statusFeedback");
+  if (!res.ok) {
+    if (feedback) { feedback.style.color = "#dc2626"; feedback.textContent = t("error"); }
+    return;
+  }
+
+  highlightStatusBtn(status);
+  if (feedback) {
+    feedback.style.color = "#16a34a";
+    feedback.textContent = t("status_updated");
+    setTimeout(() => { feedback.textContent = ""; }, 3000);
+  }
+}
+window.setMyStatus = setMyStatus;
+
 // ── Init ──────────────────────────────────────────────────────────────────────
 
 document.getElementById("lightbox").addEventListener("click", (e) => {
@@ -939,4 +1043,5 @@ if (adminToken) {
   document.getElementById("adminPanel").style.display = "block";
 }
 
+initMyStatusPanel();
 changeLang(currentLang);

@@ -2,6 +2,9 @@ import { pgTable, text, serial, boolean, timestamp, doublePrecision, index } fro
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
+export const CRAFTSMAN_STATUSES = ["available", "busy", "offline"] as const;
+export type CraftsmanStatus = typeof CRAFTSMAN_STATUSES[number];
+
 export const craftsmenTable = pgTable(
   "craftsmen",
   {
@@ -12,6 +15,8 @@ export const craftsmenTable = pgTable(
     phone: text("phone").notNull(),
     verified: boolean("verified").notNull().default(false),
     pending: boolean("pending").notNull().default(false),
+    status: text("status", { enum: CRAFTSMAN_STATUSES }).notNull().default("available"),
+    ownerToken: text("owner_token"),
     lat: doublePrecision("lat"),
     lng: doublePrecision("lng"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -22,6 +27,7 @@ export const craftsmenTable = pgTable(
     index("idx_craftsmen_job").on(table.job),
     index("idx_craftsmen_verified").on(table.verified),
     index("idx_craftsmen_pending").on(table.pending),
+    index("idx_craftsmen_status").on(table.status),
     index("idx_craftsmen_city_job").on(table.city, table.job),
   ]
 );

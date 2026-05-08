@@ -4,8 +4,12 @@ import { eq, or, ilike, and, getTableColumns, sql, count } from "drizzle-orm";
 import rateLimit from "express-rate-limit";
 import { requireAdmin } from "../middleware/adminAuth";
 import { cache, SEARCH_TTL_MS } from "../lib/cache";
+import { randomUUID } from "crypto";
 
 const router = Router();
+
+const VALID_STATUSES = ["available", "busy", "offline"] as const;
+type CraftsmanStatus = typeof VALID_STATUSES[number];
 
 // ── Per-route rate limiters ───────────────────────────────────────────────────
 
@@ -26,6 +30,14 @@ const contactInfoLimiter = rateLimit({
   message: { error: "Too many contact requests. Please slow down." },
 });
 
+const statusLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many status updates." },
+});
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function roundGps(val: number): number {
@@ -33,8 +45,8 @@ function roundGps(val: number): number {
 }
 
 function publicCols() {
-  const { phone, ...rest } = getTableColumns(craftsmenTable);
-  void phone;
+  const { phone, ownerToken, ...rest } = getTableColumns(craftsmenTable);
+  void phone; void ownerToken;
   return rest;
 }
 
@@ -48,10 +60,15 @@ function parsePagination(query: Record<string, unknown>) {
 // ── GET /api/craftsmen ────────────────────────────────────────────────────────
 
 router.get("/craftsmen", async (req, res) => {
-  const { search, city } = req.query as { search?: string; city?: string };
+  const { search, city, availableOnly } = req.query as {
+    search?: string;
+    city?: string;
+    availableOnly?: string;
+  };
   const { page, limit, offset } = parsePagination(req.query as Record<string, unknown>);
+  const onlyAvailable = availableOnly === "true";
 
-  const cacheKey = `craftsmen:${search ?? ""}:${city ?? ""}:${page}:${limit}`;
+  const cacheKey = `craftsmen:${search ?? ""}:${city ?? ""}:${onlyAvailable}:${page}:${limit}`;
   const cached = cache.get<object>(cacheKey);
   if (cached) {
     res.setHeader("X-Cache", "HIT");
@@ -70,6 +87,9 @@ router.get("/craftsmen", async (req, res) => {
   }
   if (city) {
     conditions.push(eq(craftsmenTable.city, city) as ReturnType<typeof eq>);
+  }
+  if (onlyAvailable) {
+    conditions.push(eq(craftsmenTable.status, "available") as ReturnType<typeof eq>);
   }
 
   const whereClause = conditions.length ? and(...conditions) : undefined;
@@ -125,17 +145,56 @@ router.post("/craftsmen", registrationLimiter, async (req, res) => {
     return;
   }
 
+  const ownerToken = randomUUID();
+
   const [craftsman] = await db
     .insert(craftsmenTable)
     .values({
       name: String(name), job: String(job), city: String(city), phone: String(phone),
       lat: roundGps(Number(lat)), lng: roundGps(Number(lng)),
-      verified: false, pending: false,
+      verified: false, pending: false, status: "available", ownerToken,
     })
     .returning();
 
   cache.invalidatePrefix("craftsmen:");
-  res.status(201).json(craftsman);
+  // Return ownerToken once — client must persist it
+  res.status(201).json({ ...craftsman, ownerToken });
+});
+
+// ── PATCH /api/craftsmen/:id/status ──────────────────────────────────────────
+
+router.patch("/craftsmen/:id/status", statusLimiter, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const { ownerToken, status } = req.body as { ownerToken?: string; status?: string };
+
+  if (!ownerToken || !status) {
+    res.status(400).json({ error: "ownerToken and status are required" });
+    return;
+  }
+  if (!(VALID_STATUSES as readonly string[]).includes(status)) {
+    res.status(400).json({ error: `status must be one of: ${VALID_STATUSES.join(", ")}` });
+    return;
+  }
+
+  const [row] = await db
+    .select({ ownerToken: craftsmenTable.ownerToken })
+    .from(craftsmenTable)
+    .where(eq(craftsmenTable.id, id))
+    .limit(1);
+
+  if (!row) { res.status(404).json({ error: "Craftsman not found" }); return; }
+  if (!row.ownerToken || row.ownerToken !== ownerToken) {
+    res.status(403).json({ error: "Invalid token" });
+    return;
+  }
+
+  await db
+    .update(craftsmenTable)
+    .set({ status: status as CraftsmanStatus })
+    .where(eq(craftsmenTable.id, id));
+
+  cache.invalidatePrefix("craftsmen:");
+  res.json({ status });
 });
 
 // ── POST /api/craftsmen/:id/contact-info ─────────────────────────────────────

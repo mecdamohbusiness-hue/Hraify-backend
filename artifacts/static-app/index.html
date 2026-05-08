@@ -32,11 +32,19 @@
       <option value="مراكش">مراكش</option>
     </select>
     <button onclick="searchCraftsmen()" data-translate="search_btn">قلب</button>
+
     <div class="sort-bar">
       <button class="btn-sort btn-sort--active" id="sortDefault" onclick="setSort('default',this)" data-translate="sort_default">الافتراضي</button>
       <button class="btn-sort" id="sortNearest" onclick="setSort('nearest',this)" data-translate="sort_nearest">📍 الأقرب</button>
       <button class="btn-sort" id="sortRating" onclick="setSort('rating',this)" data-translate="sort_rating">⭐ الأعلى تقييم</button>
     </div>
+
+    <label class="available-toggle">
+      <input type="checkbox" id="availableOnlyCheck" onchange="resetAndSearch()">
+      <span class="available-dot available-dot--available"></span>
+      <span data-translate="available_only">متاح الآن فقط</span>
+    </label>
+
     <div id="gpsSearchStatus" class="gps-status" style="display:none"></div>
   </div>
   <div id="craftsmenList"></div>
@@ -44,6 +52,19 @@
 
 <!-- ── Register Page ── -->
 <div id="registerPage" class="page">
+
+  <!-- My Availability (shown for registered craftsmen) -->
+  <div class="card" id="myStatusCard" style="display:none">
+    <h3 data-translate="my_status_title">📶 حالتي</h3>
+    <p class="my-status-name" id="myStatusName"></p>
+    <div class="status-picker" id="statusPicker">
+      <button class="status-btn status-btn--available" onclick="setMyStatus('available')" data-translate="status_available">🟢 متاح</button>
+      <button class="status-btn status-btn--busy" onclick="setMyStatus('busy')" data-translate="status_busy">🟡 مشغول</button>
+      <button class="status-btn status-btn--offline" onclick="setMyStatus('offline')" data-translate="status_offline">⚫ غير متاح</button>
+    </div>
+    <p class="status-feedback" id="statusFeedback"></p>
+  </div>
+
   <div class="card">
     <h3 data-translate="register_title">تسجيل حرفي جديد</h3>
     <div class="gps-block" id="gpsBlock">
@@ -102,7 +123,6 @@
 
 <!-- ── Admin Page ── -->
 <div id="adminPage" class="page">
-  <!-- Admin password gate -->
   <div class="card" id="adminGate">
     <div style="text-align:center;padding:10px 0">
       <div style="font-size:40px;margin-bottom:8px">🔐</div>
@@ -112,7 +132,6 @@
       <p id="adminPassError" class="error-msg" style="display:none" data-translate="admin_wrong_pass">كلمة السر غلط</p>
     </div>
   </div>
-  <!-- Admin panel (shown after auth) -->
   <div id="adminPanel" style="display:none">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
