@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, unique } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, unique, index } from "drizzle-orm/pg-core";
 import { craftsmenTable } from "./craftsmen";
 
 export const ratingsTable = pgTable(
@@ -15,7 +15,11 @@ export const ratingsTable = pgTable(
     hidden: boolean("hidden").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [unique("one_rating_per_customer").on(table.craftsmanId, table.customerId)]
+  (table) => [
+    unique("one_rating_per_customer").on(table.craftsmanId, table.customerId),
+    index("idx_ratings_craftsman_id").on(table.craftsmanId),
+    index("idx_ratings_hidden").on(table.hidden),
+  ]
 );
 
 export type Rating = typeof ratingsTable.$inferSelect;

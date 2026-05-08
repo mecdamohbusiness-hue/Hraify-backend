@@ -1,6 +1,7 @@
 import express, { type Express } from "express";
 import cors from "cors";
 import helmet from "helmet";
+import compression from "compression";
 import rateLimit from "express-rate-limit";
 import pinoHttp from "pino-http";
 import router from "./routes";
@@ -9,33 +10,38 @@ import { sanitizeBody } from "./middleware/sanitize";
 
 const app: Express = express();
 
-// Trust Replit's reverse proxy so req.ip reflects the real client IP
+// Trust Replit's reverse proxy so req.ip is the real client IP
 app.set("trust proxy", 1);
 
-// ── Security headers (helmet) ─────────────────────────────────────────────────
+// ── Security headers ──────────────────────────────────────────────────────────
 app.use(
   helmet({
-    contentSecurityPolicy: false, // managed separately by Vite frontend
+    contentSecurityPolicy: false,
     crossOriginEmbedderPolicy: false,
   })
 );
 
-// ── Global rate limit: 200 requests / 15 min per IP ──────────────────────────
+// ── Gzip/Brotli compression ───────────────────────────────────────────────────
+app.use(compression({ threshold: 1024 })); // skip tiny responses
+
+// ── Global rate limit: 100 req/min per IP ─────────────────────────────────────
 app.use(
   rateLimit({
-    windowMs: 15 * 60 * 1000,
-    max: 200,
+    windowMs: 60 * 1000,
+    max: 100,
     standardHeaders: true,
     legacyHeaders: false,
-    message: { error: "Too many requests, please slow down." },
-    skip: (req) => req.path === "/api/health",
+    message: { error: "Too many requests. Limit: 100/min per IP." },
+    skip: (req) => req.path === "/api/health" || req.path === "/api/healthz",
   })
 );
 
-// ── Request logging ───────────────────────────────────────────────────────────
+// ── Request logging with response time ───────────────────────────────────────
 app.use(
   pinoHttp({
     logger,
+    customSuccessMessage: (req, res) => `${req.method} ${req.url?.split("?")[0]} ${res.statusCode}`,
+    customErrorMessage: (req, res, err) => `${req.method} ${req.url?.split("?")[0]} ${res.statusCode} — ${err.message}`,
     serializers: {
       req(req) {
         return { id: req.id, method: req.method, url: req.url?.split("?")[0] };

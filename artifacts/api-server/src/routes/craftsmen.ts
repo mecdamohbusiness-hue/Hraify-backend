@@ -1,15 +1,16 @@
 import { Router } from "express";
 import { db, craftsmenTable, ratingsTable, contactsTable, adminLogsTable } from "@workspace/db";
-import { eq, or, ilike, and, getTableColumns, sql } from "drizzle-orm";
+import { eq, or, ilike, and, getTableColumns, sql, count } from "drizzle-orm";
 import rateLimit from "express-rate-limit";
 import { requireAdmin } from "../middleware/adminAuth";
+import { cache, SEARCH_TTL_MS } from "../lib/cache";
 
 const router = Router();
 
-// ── Rate limiters ──────────────────────────────────────────────────────────────
+// ── Per-route rate limiters ───────────────────────────────────────────────────
 
 const registrationLimiter = rateLimit({
-  windowMs: 24 * 60 * 60 * 1000, // 24 hours
+  windowMs: 24 * 60 * 60 * 1000,
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
@@ -18,31 +19,45 @@ const registrationLimiter = rateLimit({
 });
 
 const contactInfoLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour
-  max: 30,
+  windowMs: 60 * 60 * 1000,
+  max: 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: "Too many contact requests. Please slow down." },
 });
 
-// ── Helpers ────────────────────────────────────────────────────────────────────
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
-// Round GPS to ~1km precision for privacy
 function roundGps(val: number): number {
   return Math.round(val * 100) / 100;
 }
 
-// Strip phone from public craftsmen response
-function publicCraftsmenCols() {
+function publicCols() {
   const { phone, ...rest } = getTableColumns(craftsmenTable);
-  void phone; // intentionally excluded
+  void phone;
   return rest;
 }
 
-// ── GET /api/craftsmen ─────────────────────────────────────────────────────────
+function parsePagination(query: Record<string, unknown>) {
+  const page = Math.max(1, parseInt(String(query.page ?? "1")));
+  const limit = Math.min(50, Math.max(1, parseInt(String(query.limit ?? "20"))));
+  const offset = (page - 1) * limit;
+  return { page, limit, offset };
+}
+
+// ── GET /api/craftsmen ────────────────────────────────────────────────────────
 
 router.get("/craftsmen", async (req, res) => {
   const { search, city } = req.query as { search?: string; city?: string };
+  const { page, limit, offset } = parsePagination(req.query as Record<string, unknown>);
+
+  const cacheKey = `craftsmen:${search ?? ""}:${city ?? ""}:${page}:${limit}`;
+  const cached = cache.get<object>(cacheKey);
+  if (cached) {
+    res.setHeader("X-Cache", "HIT");
+    res.json(cached);
+    return;
+  }
 
   const conditions: ReturnType<typeof eq>[] = [];
   if (search) {
@@ -57,25 +72,46 @@ router.get("/craftsmen", async (req, res) => {
     conditions.push(eq(craftsmenTable.city, city) as ReturnType<typeof eq>);
   }
 
-  const cols = publicCraftsmenCols();
-  const baseQuery = db
-    .select({
-      ...cols,
-      avgRating: sql<number | null>`AVG(CASE WHEN ${ratingsTable.hidden} = false THEN ${ratingsTable.stars} END)`,
-      reviewCount: sql<number>`COUNT(CASE WHEN ${ratingsTable.hidden} = false THEN 1 END)`,
-    })
-    .from(craftsmenTable)
-    .leftJoin(ratingsTable, eq(ratingsTable.craftsmanId, craftsmenTable.id))
-    .groupBy(craftsmenTable.id);
+  const whereClause = conditions.length ? and(...conditions) : undefined;
+  const cols = publicCols();
 
-  const results = conditions.length
-    ? await baseQuery.where(and(...conditions))
-    : await baseQuery;
+  const [dataRows, countRows] = await Promise.all([
+    db
+      .select({
+        ...cols,
+        avgRating: sql<number | null>`AVG(CASE WHEN ${ratingsTable.hidden} = false THEN ${ratingsTable.stars} END)`,
+        reviewCount: sql<number>`COUNT(CASE WHEN ${ratingsTable.hidden} = false THEN 1 END)`,
+      })
+      .from(craftsmenTable)
+      .leftJoin(ratingsTable, eq(ratingsTable.craftsmanId, craftsmenTable.id))
+      .where(whereClause)
+      .groupBy(craftsmenTable.id)
+      .limit(limit)
+      .offset(offset),
 
-  res.json(results);
+    db
+      .select({ total: count() })
+      .from(craftsmenTable)
+      .where(whereClause),
+  ]);
+
+  const total = Number(countRows[0]?.total ?? 0);
+  const response = {
+    data: dataRows,
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+
+  cache.set(cacheKey, response, SEARCH_TTL_MS);
+  res.setHeader("X-Cache", "MISS");
+  res.json(response);
 });
 
-// ── POST /api/craftsmen ────────────────────────────────────────────────────────
+// ── POST /api/craftsmen ───────────────────────────────────────────────────────
 
 router.post("/craftsmen", registrationLimiter, async (req, res) => {
   const { name, job, city, phone, lat, lng } = req.body as Record<string, unknown>;
@@ -93,15 +129,16 @@ router.post("/craftsmen", registrationLimiter, async (req, res) => {
     .insert(craftsmenTable)
     .values({
       name: String(name), job: String(job), city: String(city), phone: String(phone),
-      lat: roundGps(Number(lat)),
-      lng: roundGps(Number(lng)),
+      lat: roundGps(Number(lat)), lng: roundGps(Number(lng)),
       verified: false, pending: false,
     })
     .returning();
+
+  cache.invalidatePrefix("craftsmen:");
   res.status(201).json(craftsman);
 });
 
-// ── POST /api/craftsmen/:id/contact-info  (reveal phone, track contact) ────────
+// ── POST /api/craftsmen/:id/contact-info ─────────────────────────────────────
 
 router.post("/craftsmen/:id/contact-info", contactInfoLimiter, async (req, res) => {
   const id = parseInt(req.params.id);
@@ -120,7 +157,6 @@ router.post("/craftsmen/:id/contact-info", contactInfoLimiter, async (req, res) 
 
   if (!craftsman) { res.status(404).json({ error: "Craftsman not found" }); return; }
 
-  // Record contact (fire-and-forget, duplicate contacts are fine for history)
   db.insert(contactsTable)
     .values({ craftsmanId: id, customerId, contactType: contactType as "call" | "whatsapp" })
     .catch(() => {});
@@ -128,7 +164,7 @@ router.post("/craftsmen/:id/contact-info", contactInfoLimiter, async (req, res) 
   res.json({ phone: craftsman.phone });
 });
 
-// ── POST /api/craftsmen/:id/contacts (legacy kept for rating-gate check) ───────
+// ── POST /api/craftsmen/:id/contacts (rating-gate check) ─────────────────────
 
 router.post("/craftsmen/:id/contacts", async (req, res) => {
   const id = parseInt(req.params.id);
@@ -153,7 +189,7 @@ router.get("/craftsmen/:id/contacts/check", async (req, res) => {
   res.json({ hasContacted: !!contact });
 });
 
-// ── Admin routes ───────────────────────────────────────────────────────────────
+// ── Verify request ────────────────────────────────────────────────────────────
 
 router.post("/craftsmen/:id/verify-request", async (req, res) => {
   const id = parseInt(req.params.id);
@@ -165,6 +201,8 @@ router.post("/craftsmen/:id/verify-request", async (req, res) => {
   if (!craftsman) { res.status(404).json({ error: "Craftsman not found" }); return; }
   res.json(craftsman);
 });
+
+// ── Admin routes ──────────────────────────────────────────────────────────────
 
 router.get("/craftsmen/pending", requireAdmin, async (req, res) => {
   const results = await db
@@ -190,6 +228,7 @@ router.post("/craftsmen/:id/approve", requireAdmin, async (req, res) => {
     details: `Approved craftsman: ${craftsman.name}`,
   });
 
+  cache.invalidatePrefix("craftsmen:");
   res.json(craftsman);
 });
 
@@ -209,6 +248,7 @@ router.post("/craftsmen/:id/reject", requireAdmin, async (req, res) => {
     details: `Rejected craftsman: ${craftsman.name}`,
   });
 
+  cache.invalidatePrefix("craftsmen:");
   res.json(craftsman);
 });
 

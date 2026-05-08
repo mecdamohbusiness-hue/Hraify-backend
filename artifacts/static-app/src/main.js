@@ -24,11 +24,9 @@ const translations = {
     admin_logs_title: "سجل الإجراءات",
     tab_search: "🔍 قلب", tab_register: "➕ تسجل", tab_admin: "🔐 أدمن",
     verified: "✅ موثوق", trusted: "حرفي موثوق",
-    contact_via_app: "📞 تواصل عبر التطبيق",
     call: "📞 اتصال", whatsapp: "💬 واتساب",
     view_gallery: "📸 الأشغال", hide_gallery: "🔼 خبي",
     job_done: "✅ خلصت الخدمة",
-    report_review: "🚩 بلاغ",
     no_craftsmen: "ما كاين حتى حرفي",
     fill_all: "عمر جميع الخانات",
     registered: "تسجلتي بنجاح!",
@@ -45,7 +43,8 @@ const translations = {
     video_url_placeholder: "رابط يوتيوب أو فيديو مباشر...",
     video_caption_placeholder: "وصف الفيديو (اختياري)",
     upload_photo_btn: "رفع الصورة", add_video_btn: "زيد الفيديو",
-    uploading: "جاري الرفع...",
+    uploading: "جاري الضغط والرفع...",
+    compressing: "جاري ضغط الصورة...",
     photo_added: "تزادت الصورة!", video_added: "تزاد الفيديو!",
     invalid_video: "الرابط ما صحيحش",
     media_section_title: "🖼️ زيد صور وفيديوهات لمعرضك",
@@ -65,7 +64,6 @@ const translations = {
     must_contact: "خاصك تتصل أولا بالحرفي قبل التقييم",
     no_stars: "اختر عدد النجوم",
     reviews_count: "تقييم",
-    reported: "تم الإبلاغ عن هذا التقييم",
     privacy_title: "🔒 سياسة الخصوصية",
     privacy_link: "🔒 الخصوصية",
     delete_data_title: "حذف بياناتي",
@@ -73,8 +71,10 @@ const translations = {
     delete_data_btn: "🗑️ حذف نهائي",
     delete_data_confirm: "هل أنت متأكد؟ ستحذف جميع بياناتك بشكل لا رجعة فيه.",
     delete_data_done: "✅ تم حذف جميع بياناتك.",
-    contact_loading: "جاري الاتصال...",
     rate_limit_reg: "تجاوزت الحد المسموح به للتسجيل. حاول غداً.",
+    load_more: "تحميل المزيد",
+    page_info: "صفحة {page} من {total}",
+    showing: "عرض {count} من {total} حرفي",
   },
   fr: {
     title: "🔧 Artisans du Maroc",
@@ -97,11 +97,9 @@ const translations = {
     admin_logs_title: "Journal des actions",
     tab_search: "🔍 Chercher", tab_register: "➕ Inscription", tab_admin: "🔐 Admin",
     verified: "✅ Vérifié", trusted: "Artisan de confiance",
-    contact_via_app: "📞 Contacter via l'app",
     call: "📞 Appeler", whatsapp: "💬 WhatsApp",
     view_gallery: "📸 Travaux", hide_gallery: "🔼 Masquer",
     job_done: "✅ Travail terminé",
-    report_review: "🚩 Signaler",
     no_craftsmen: "Aucun artisan trouvé",
     fill_all: "Remplissez tous les champs",
     registered: "Inscription réussie!",
@@ -118,7 +116,8 @@ const translations = {
     video_url_placeholder: "Lien YouTube ou vidéo...",
     video_caption_placeholder: "Description (optionnel)",
     upload_photo_btn: "Uploader", add_video_btn: "Ajouter vidéo",
-    uploading: "Téléversement...",
+    uploading: "Compression et envoi...",
+    compressing: "Compression en cours...",
     photo_added: "Photo ajoutée!", video_added: "Vidéo ajoutée!",
     invalid_video: "Lien invalide",
     media_section_title: "🖼️ Ajoutez photos & vidéos",
@@ -138,16 +137,17 @@ const translations = {
     must_contact: "Vous devez d'abord contacter l'artisan",
     no_stars: "Sélectionnez une note",
     reviews_count: "avis",
-    reported: "Avis signalé",
     privacy_title: "🔒 Politique de confidentialité",
     privacy_link: "🔒 Confidentialité",
     delete_data_title: "Supprimer mes données",
-    delete_data_desc: "Supprimer définitivement vos avis et l'historique des contacts",
+    delete_data_desc: "Supprimer définitivement vos avis et l'historique",
     delete_data_btn: "🗑️ Supprimer définitivement",
     delete_data_confirm: "Êtes-vous sûr? Toutes vos données seront supprimées.",
     delete_data_done: "✅ Toutes vos données ont été supprimées.",
-    contact_loading: "Connexion...",
     rate_limit_reg: "Limite d'inscription atteinte. Réessayez demain.",
+    load_more: "Charger plus",
+    page_info: "Page {page} sur {total}",
+    showing: "{count} sur {total} artisans",
   },
   en: {
     title: "🔧 Morocco Craftsmen",
@@ -170,11 +170,9 @@ const translations = {
     admin_logs_title: "Action Log",
     tab_search: "🔍 Search", tab_register: "➕ Register", tab_admin: "🔐 Admin",
     verified: "✅ Verified", trusted: "Trusted Craftsman",
-    contact_via_app: "📞 Contact via App",
     call: "📞 Call", whatsapp: "💬 WhatsApp",
     view_gallery: "📸 Work", hide_gallery: "🔼 Hide",
     job_done: "✅ Job Done",
-    report_review: "🚩 Report",
     no_craftsmen: "No craftsmen found",
     fill_all: "Please fill all fields",
     registered: "Registered successfully!",
@@ -191,7 +189,8 @@ const translations = {
     video_url_placeholder: "YouTube or direct video link...",
     video_caption_placeholder: "Video description (optional)",
     upload_photo_btn: "Upload Photo", add_video_btn: "Add Video",
-    uploading: "Uploading...",
+    uploading: "Compressing & uploading...",
+    compressing: "Compressing image...",
     photo_added: "Photo added!", video_added: "Video added!",
     invalid_video: "Invalid link",
     media_section_title: "🖼️ Add photos & videos to your gallery",
@@ -211,53 +210,42 @@ const translations = {
     must_contact: "You must contact the craftsman first before rating",
     no_stars: "Please select a star rating",
     reviews_count: "reviews",
-    reported: "Review reported",
     privacy_title: "🔒 Privacy Policy",
     privacy_link: "🔒 Privacy",
     delete_data_title: "Delete My Data",
     delete_data_desc: "Permanently delete all your ratings and contact history",
     delete_data_btn: "🗑️ Delete Permanently",
-    delete_data_confirm: "Are you sure? All your data will be deleted permanently.",
+    delete_data_confirm: "Are you sure? All your data will be permanently deleted.",
     delete_data_done: "✅ All your data has been deleted.",
-    contact_loading: "Connecting...",
     rate_limit_reg: "Registration limit reached. Try again tomorrow.",
+    load_more: "Load More",
+    page_info: "Page {page} of {total}",
+    showing: "Showing {count} of {total} craftsmen",
   },
 };
 
 const privacyText = {
-  ar: `
-    <p><strong>حرفيين المغرب (Hrafi)</strong> يحترم خصوصيتك.</p>
-    <ul>
-      <li>📵 <strong>أرقام الهاتف مخفية</strong> — لا تظهر للعموم، فقط عند الاتصال المباشر عبر التطبيق.</li>
-      <li>📍 <strong>موقعك مدوّر</strong> — نحفظ موقعك بدقة ~1كم فقط، لا نعرف عنوانك الدقيق.</li>
-      <li>🚫 <strong>لا نبيع بياناتك</strong> أبداً لأي طرف ثالث.</li>
-      <li>🔒 <strong>البيانات مشفرة</strong> أثناء النقل عبر HTTPS.</li>
-      <li>🗑️ يمكنك <strong>حذف بياناتك</strong> في أي وقت من هذه الصفحة.</li>
-      <li>📋 جميع إجراءات الإدارة <strong>مسجلة</strong> لضمان الشفافية.</li>
-    </ul>
-  `,
-  fr: `
-    <p><strong>Hrafi - Artisans du Maroc</strong> respecte votre vie privée.</p>
-    <ul>
-      <li>📵 <strong>Numéros masqués</strong> — jamais affichés publiquement.</li>
-      <li>📍 <strong>Position arrondie</strong> à ~1km pour votre confidentialité.</li>
-      <li>🚫 <strong>Nous ne vendons jamais vos données</strong> à des tiers.</li>
-      <li>🔒 Données chiffrées via <strong>HTTPS</strong>.</li>
-      <li>🗑️ Vous pouvez <strong>supprimer vos données</strong> à tout moment.</li>
-      <li>📋 Toutes les actions admin sont <strong>journalisées</strong>.</li>
-    </ul>
-  `,
-  en: `
-    <p><strong>Hrafi - Morocco Craftsmen</strong> respects your privacy.</p>
-    <ul>
-      <li>📵 <strong>Phone numbers are hidden</strong> — never shown publicly, only used when you call via the app.</li>
-      <li>📍 <strong>Location rounded</strong> to ~1km — we never store your exact address.</li>
-      <li>🚫 <strong>We never sell your data</strong> to any third party.</li>
-      <li>🔒 All data is encrypted in transit via <strong>HTTPS</strong>.</li>
-      <li>🗑️ You can <strong>delete all your data</strong> at any time from this page.</li>
-      <li>📋 All admin actions are <strong>logged</strong> for accountability.</li>
-    </ul>
-  `,
+  ar: `<p><strong>Hrafi</strong> يحترم خصوصيتك.</p><ul>
+    <li>📵 <strong>أرقام الهاتف مخفية</strong> — لا تظهر للعموم.</li>
+    <li>📍 <strong>موقعك مدوّر</strong> — بدقة ~1كم فقط.</li>
+    <li>🚫 <strong>لا نبيع بياناتك</strong> أبداً.</li>
+    <li>🔒 <strong>البيانات مشفرة</strong> عبر HTTPS.</li>
+    <li>🗑️ يمكنك <strong>حذف بياناتك</strong> في أي وقت.</li>
+    <li>📋 جميع إجراءات الإدارة <strong>مسجلة</strong>.</li></ul>`,
+  fr: `<p><strong>Hrafi</strong> respecte votre vie privée.</p><ul>
+    <li>📵 <strong>Numéros masqués</strong> — jamais affichés publiquement.</li>
+    <li>📍 <strong>Position arrondie</strong> à ~1km.</li>
+    <li>🚫 <strong>Nous ne vendons jamais vos données</strong>.</li>
+    <li>🔒 Données chiffrées via <strong>HTTPS</strong>.</li>
+    <li>🗑️ <strong>Supprimez vos données</strong> à tout moment.</li>
+    <li>📋 Actions admin <strong>journalisées</strong>.</li></ul>`,
+  en: `<p><strong>Hrafi</strong> respects your privacy.</p><ul>
+    <li>📵 <strong>Phone numbers hidden</strong> — never shown publicly.</li>
+    <li>📍 <strong>Location rounded</strong> to ~1km precision.</li>
+    <li>🚫 <strong>We never sell your data</strong>.</li>
+    <li>🔒 All data encrypted via <strong>HTTPS</strong>.</li>
+    <li>🗑️ <strong>Delete all your data</strong> at any time.</li>
+    <li>📋 All admin actions <strong>logged</strong>.</li></ul>`,
 };
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -275,11 +263,27 @@ let userLng = null;
 let craftsmanRegLat = null;
 let craftsmanRegLng = null;
 let currentSort = "default";
-let lastCraftsmenData = [];
+
+// Pagination state
+let allCraftsmen = [];      // accumulated across pages (for client-side sort)
+let currentPage = 1;
+let totalPages = 1;
+let totalCount = 0;
+const PAGE_LIMIT = 20;
+
 let selectedStars = 0;
 let adminToken = sessionStorage.getItem("adminToken");
 
+// Intersection Observer for lazy gallery loading
+let galleryObserver = null;
+
 function t(key) { return translations[currentLang]?.[key] ?? key; }
+
+function tFmt(key, vars) {
+  let s = t(key);
+  for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+  return s;
+}
 
 // ── Language ──────────────────────────────────────────────────────────────────
 
@@ -295,7 +299,7 @@ function changeLang(lang) {
     el.placeholder = t(el.dataset.translatePlaceholder);
   });
   document.getElementById("langSelect").value = lang;
-  displayCraftsmen();
+  resetAndSearch();
   if (adminToken) showPending();
 }
 window.changeLang = changeLang;
@@ -305,7 +309,7 @@ function showPage(pageId, btn) {
   document.querySelectorAll(".tab").forEach((tb) => tb.classList.remove("active"));
   document.getElementById(pageId).classList.add("active");
   btn.classList.add("active");
-  if (pageId === "searchPage") displayCraftsmen();
+  if (pageId === "searchPage") resetAndSearch();
   if (pageId === "adminPage" && adminToken) showPending();
 }
 window.showPage = showPage;
@@ -323,10 +327,7 @@ async function verifyAdmin() {
     body: JSON.stringify({ password: pass }),
   });
 
-  if (!res.ok) {
-    errEl.style.display = "block";
-    return;
-  }
+  if (!res.ok) { errEl.style.display = "block"; return; }
 
   adminToken = pass;
   sessionStorage.setItem("adminToken", pass);
@@ -341,11 +342,9 @@ async function showAdminLogs() {
   const list = document.getElementById("adminLogsList");
   card.style.display = "block";
   list.innerHTML = `<p class="loading">${t("loading")}</p>`;
-
   const res = await fetch(`${API_BASE}/admin/logs?password=${encodeURIComponent(adminToken)}`);
   if (!res.ok) { list.innerHTML = `<p class="error-msg">${t("error")}</p>`; return; }
   const logs = await res.json();
-
   list.innerHTML = logs.length
     ? logs.map((l) => `
         <div class="log-entry">
@@ -353,8 +352,7 @@ async function showAdminLogs() {
           <span class="log-detail">${l.details ?? ""}</span>
           <span class="log-time">${new Date(l.createdAt).toLocaleString()}</span>
           <span class="log-ip">${l.adminIp}</span>
-        </div>
-      `).join("")
+        </div>`).join("")
     : `<p style="color:#888;font-size:14px">${t("no_requests")}</p>`;
 }
 window.showAdminLogs = showAdminLogs;
@@ -381,7 +379,6 @@ async function requestRegistrationGPS() {
   statusEl.textContent = t("gps_getting");
   statusEl.className = "gps-status gps-status--loading";
   btn.disabled = true;
-
   try {
     const pos = await new Promise((resolve, reject) =>
       navigator.geolocation.getCurrentPosition(resolve, reject, {
@@ -431,11 +428,11 @@ function setSort(mode, btn) {
   currentSort = mode;
   document.querySelectorAll(".btn-sort").forEach((b) => b.classList.remove("btn-sort--active"));
   btn.classList.add("btn-sort--active");
-  renderCraftsmen(lastCraftsmenData);
+  renderCards(allCraftsmen);
 }
 window.setSort = setSort;
 
-async function sortAndRender(craftsmen) {
+async function applySortToList(craftsmen) {
   if (currentSort === "rating") {
     return [...craftsmen].sort((a, b) => (Number(b.avgRating) || 0) - (Number(a.avgRating) || 0));
   }
@@ -452,41 +449,62 @@ async function sortAndRender(craftsmen) {
   return [...craftsmen].sort((a, b) => Number(b.verified) - Number(a.verified));
 }
 
-// ── Stars helpers ─────────────────────────────────────────────────────────────
+// ── Stars ─────────────────────────────────────────────────────────────────────
 
 function renderStars(avg, count) {
   if (!count || Number(count) === 0) return "";
   const n = Math.round(Number(avg) || 0);
-  const stars = "★".repeat(n) + "☆".repeat(5 - n);
-  return `<span class="rating-display">${stars} <small>${Number(avg).toFixed(1)} (${count} ${t("reviews_count")})</small></span>`;
+  return `<span class="rating-display">${"★".repeat(n)}${"☆".repeat(5 - n)} <small>${Number(avg).toFixed(1)} (${count} ${t("reviews_count")})</small></span>`;
 }
 
-// ── Craftsmen list ────────────────────────────────────────────────────────────
+// ── Craftsmen list with pagination ────────────────────────────────────────────
 
-async function displayCraftsmen() {
+function resetAndSearch() {
+  currentPage = 1;
+  allCraftsmen = [];
+  displayCraftsmen(1, false);
+}
+window.searchCraftsmen = resetAndSearch;
+
+async function displayCraftsmen(page = 1, append = false) {
   const list = document.getElementById("craftsmenList");
   const search = document.getElementById("searchInput").value;
   const city = document.getElementById("cityFilter").value;
-  list.innerHTML = `<p class="loading">${t("loading")}</p>`;
+
+  if (!append) list.innerHTML = `<p class="loading">${t("loading")}</p>`;
 
   const params = new URLSearchParams();
   if (search) params.set("search", search);
   if (city) params.set("city", city);
+  params.set("page", String(page));
+  params.set("limit", String(PAGE_LIMIT));
 
   const res = await fetch(`${API_BASE}/craftsmen?${params}`);
   if (!res.ok) { list.innerHTML = `<p class="error-msg">${t("error")}</p>`; return; }
-  lastCraftsmenData = await res.json();
+
+  const json = await res.json();
+  const incoming = json.data ?? json;  // backward-compat if data isn't wrapped
+  const pagination = json.pagination ?? { page: 1, totalPages: 1, total: incoming.length };
+
+  currentPage = pagination.page;
+  totalPages = pagination.totalPages;
+  totalCount = pagination.total;
+
+  if (append) {
+    allCraftsmen = [...allCraftsmen, ...incoming];
+  } else {
+    allCraftsmen = incoming;
+  }
 
   if (currentSort === "nearest" && userLat === null) await tryGetUserGPS();
-  renderCraftsmen(lastCraftsmenData);
+  renderCards(allCraftsmen);
 }
-window.searchCraftsmen = displayCraftsmen;
 
-async function renderCraftsmen(craftsmen) {
+async function renderCards(craftsmen) {
   const list = document.getElementById("craftsmenList");
-  const sorted = await sortAndRender(craftsmen);
+  const sorted = await applySortToList(craftsmen);
 
-  list.innerHTML = sorted.map((c) => {
+  const cardsHtml = sorted.map((c) => {
     const hasContacted = localStorage.getItem(`contacted_${c.id}`) === "true";
     const hasRated = localStorage.getItem(`rated_${c.id}`) === "true";
     const distHtml = (userLat !== null && c.lat != null && c.lng != null)
@@ -494,9 +512,9 @@ async function renderCraftsmen(craftsmen) {
       : (c.lat != null ? `<span class="distance-badge">📍 ${t("no_gps")}</span>` : "");
 
     return `
-      <div class="card">
+      <div class="card craftsman-card" data-id="${c.id}">
         <div class="craftsman">
-          <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random" alt="">
+          <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=random" alt="" loading="lazy">
           <div class="craftsman-info">
             <h4>${c.name} ${c.verified ? `<span class="verified">${t("verified")}</span>` : ""}</h4>
             <p>${c.job} - ${c.city} ${distHtml}</p>
@@ -505,7 +523,7 @@ async function renderCraftsmen(craftsmen) {
             <div class="craftsman-actions">
               <button class="btn-call btn-inline" onclick="contactCraftsman(${c.id},'call')">${t("call")}</button>
               <button class="btn-whatsapp btn-inline" onclick="contactCraftsman(${c.id},'whatsapp')">${t("whatsapp")}</button>
-              <button class="btn-gallery btn-inline" id="gallery-btn-${c.id}" onclick="toggleGallery(${c.id}, this)">${t("view_gallery")}</button>
+              <button class="btn-gallery btn-inline" id="gallery-btn-${c.id}" onclick="toggleGallery(${c.id},this)">${t("view_gallery")}</button>
               ${hasContacted && !hasRated
                 ? `<button class="btn-jobdone btn-inline" onclick="openRatingModal(${c.id})">${t("job_done")}</button>`
                 : ""}
@@ -513,9 +531,44 @@ async function renderCraftsmen(craftsmen) {
           </div>
         </div>
         <div id="gallery-${c.id}" class="gallery-section" style="display:none"></div>
-      </div>
-    `;
+      </div>`;
   }).join("") || `<p style="text-align:center;padding:20px">${t("no_craftsmen")}</p>`;
+
+  // Pagination footer
+  const showLoadMore = currentPage < totalPages;
+  const paginationHtml = totalCount > 0 ? `
+    <div class="pagination-bar">
+      <p class="pagination-info">${tFmt("showing", { count: allCraftsmen.length, total: totalCount })}</p>
+      ${showLoadMore ? `<button class="btn-load-more" onclick="loadMore()">${t("load_more")}</button>` : ""}
+    </div>` : "";
+
+  list.innerHTML = cardsHtml + paginationHtml;
+
+  // Attach IntersectionObserver to gallery sections for lazy loading
+  attachGalleryObserver();
+}
+
+async function loadMore() {
+  await displayCraftsmen(currentPage + 1, true);
+}
+window.loadMore = loadMore;
+
+// ── Lazy gallery loading via IntersectionObserver ─────────────────────────────
+
+function attachGalleryObserver() {
+  if (galleryObserver) galleryObserver.disconnect();
+
+  galleryObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const img = entry.target;
+      if (img.dataset.lazySrc) {
+        img.src = img.dataset.lazySrc;
+        delete img.dataset.lazySrc;
+        galleryObserver.unobserve(img);
+      }
+    }
+  }, { rootMargin: "200px" });
 }
 
 // ── Contact (phone hidden, revealed on demand) ────────────────────────────────
@@ -539,7 +592,7 @@ async function contactCraftsman(craftsmanId, type) {
     window.open(`https://wa.me/${intl}`, "_blank");
   }
 
-  setTimeout(() => renderCraftsmen(lastCraftsmenData), 400);
+  setTimeout(() => renderCards(allCraftsmen), 400);
 }
 window.contactCraftsman = contactCraftsman;
 
@@ -554,9 +607,7 @@ function openRatingModal(craftsmanId) {
 }
 window.openRatingModal = openRatingModal;
 
-function closeRatingModal() {
-  document.getElementById("ratingModal").style.display = "none";
-}
+function closeRatingModal() { document.getElementById("ratingModal").style.display = "none"; }
 window.closeRatingModal = closeRatingModal;
 
 function selectStar(n) {
@@ -581,7 +632,6 @@ async function submitRating() {
   });
 
   btn.disabled = false;
-
   if (res.status === 409) { alert(t("already_rated")); closeRatingModal(); return; }
   if (res.status === 403) { alert(t("must_contact")); closeRatingModal(); return; }
   if (!res.ok) { alert(t("error")); return; }
@@ -589,9 +639,7 @@ async function submitRating() {
   localStorage.setItem(`rated_${craftsmanId}`, "true");
   alert(t("rating_thanks"));
   closeRatingModal();
-
-  const res2 = await fetch(`${API_BASE}/craftsmen`);
-  if (res2.ok) { lastCraftsmenData = await res2.json(); renderCraftsmen(lastCraftsmenData); }
+  resetAndSearch();
 }
 window.submitRating = submitRating;
 
@@ -603,33 +651,129 @@ function openPrivacyModal() {
 }
 window.openPrivacyModal = openPrivacyModal;
 
-function closePrivacyModal() {
-  document.getElementById("privacyModal").style.display = "none";
-}
+function closePrivacyModal() { document.getElementById("privacyModal").style.display = "none"; }
 window.closePrivacyModal = closePrivacyModal;
 
 async function deleteMyData() {
   if (!confirm(t("delete_data_confirm"))) return;
-
   const res = await fetch(`${API_BASE}/my-data`, {
     method: "DELETE",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ customerId }),
   });
-
   if (!res.ok) { alert(t("error")); return; }
-
-  // Clear localStorage flags
-  Object.keys(localStorage).filter((k) => k.startsWith("contacted_") || k.startsWith("rated_")).forEach((k) => localStorage.removeItem(k));
-
-  // Reset customer ID so a fresh identity is generated on reload
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith("contacted_") || k.startsWith("rated_"))
+    .forEach((k) => localStorage.removeItem(k));
   localStorage.removeItem("customerId");
-
   alert(t("delete_data_done"));
   closePrivacyModal();
   location.reload();
 }
 window.deleteMyData = deleteMyData;
+
+// ── Image compression (client-side, Canvas → WebP 800px 80%) ─────────────────
+
+async function compressImage(file, maxWidth = 800, quality = 0.80) {
+  return new Promise((resolve) => {
+    // If already small, skip compression
+    if (file.size < 100_000 && file.type === "image/webp") { resolve(file); return; }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        canvas.toBlob(
+          (blob) => resolve(blob ?? file),
+          "image/webp",
+          quality
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = /** @type {string} */ (e.target.result);
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
+
+// ── Photo upload with compression ────────────────────────────────────────────
+
+async function uploadWorkPhoto() {
+  const craftsmanId = document.getElementById("mediaCraftsmanId").value;
+  const fileInput = document.getElementById("workPhotoInput");
+  const caption = document.getElementById("workPhotoCaption").value;
+  const file = fileInput.files[0];
+  const btn = document.getElementById("uploadPhotoBtn");
+  if (!file || !craftsmanId) return;
+
+  btn.disabled = true;
+  btn.textContent = t("compressing");
+
+  const compressed = await compressImage(file);
+  const uploadName = file.name.replace(/\.[^.]+$/, ".webp");
+  const uploadType = "image/webp";
+
+  btn.textContent = t("uploading");
+
+  const urlRes = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: uploadName, size: compressed.size, contentType: uploadType }),
+  });
+  if (!urlRes.ok) { btn.disabled = false; btn.textContent = t("upload_photo_btn"); alert(t("error")); return; }
+  const { uploadURL, objectPath } = await urlRes.json();
+
+  const putRes = await fetch(uploadURL, {
+    method: "PUT", headers: { "Content-Type": uploadType }, body: compressed,
+  });
+  if (!putRes.ok) { btn.disabled = false; btn.textContent = t("upload_photo_btn"); alert(t("error")); return; }
+
+  await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media/photo`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ objectPath, caption: caption || null }),
+  });
+
+  btn.disabled = false;
+  btn.textContent = t("upload_photo_btn");
+  fileInput.value = "";
+  document.getElementById("workPhotoCaption").value = "";
+  refreshMediaPreview(craftsmanId);
+  alert(t("photo_added"));
+}
+window.uploadWorkPhoto = uploadWorkPhoto;
+
+async function addVideoLink() {
+  const craftsmanId = document.getElementById("mediaCraftsmanId").value;
+  const videoUrl = document.getElementById("videoUrlInput").value.trim();
+  const caption = document.getElementById("videoCaptionInput").value;
+  if (!videoUrl || !videoUrl.startsWith("http")) { alert(t("invalid_video")); return; }
+  await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media/video`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ videoUrl, caption: caption || null }),
+  });
+  document.getElementById("videoUrlInput").value = "";
+  document.getElementById("videoCaptionInput").value = "";
+  refreshMediaPreview(craftsmanId);
+  alert(t("video_added"));
+}
+window.addVideoLink = addVideoLink;
+
+async function refreshMediaPreview(craftsmanId) {
+  const preview = document.getElementById("mediaPreview");
+  if (!preview) return;
+  const res = await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media`);
+  const media = res.ok ? await res.json() : [];
+  preview.innerHTML = media.length
+    ? `<div class="gallery-grid">${media.map(renderMediaItem).join("")}</div>`
+    : `<p class="gallery-empty">${t("gallery_empty")}</p>`;
+}
 
 // ── Gallery ───────────────────────────────────────────────────────────────────
 
@@ -649,7 +793,7 @@ function renderMediaItem(item) {
   if (item.type === "video" && item.videoUrl) {
     const ytId = getYoutubeId(item.videoUrl);
     if (ytId) return `<div class="gallery-item gallery-item--video" onclick="openLightbox('https://www.youtube.com/embed/${ytId}','youtube')">
-      <img src="https://img.youtube.com/vi/${ytId}/mqdefault.jpg" alt="">
+      <img src="https://img.youtube.com/vi/${ytId}/mqdefault.jpg" alt="" loading="lazy">
       <div class="play-btn">▶</div>
       ${item.caption ? `<p class="gallery-caption">${item.caption}</p>` : ""}
     </div>`;
@@ -673,7 +817,9 @@ async function toggleGallery(craftsmanId, btn) {
   el.innerHTML = media.length
     ? `<div class="gallery-grid">${media.map(renderMediaItem).join("")}</div>`
     : `<p class="gallery-empty">${t("gallery_empty")}</p>`;
-  el.style.display = "block"; btn.textContent = t("hide_gallery"); btn.disabled = false;
+  el.style.display = "block";
+  btn.textContent = t("hide_gallery");
+  btn.disabled = false;
 }
 window.toggleGallery = toggleGallery;
 
@@ -700,24 +846,18 @@ async function registerCraftsman() {
   const job = document.getElementById("regJob").value;
   const city = document.getElementById("regCity").value;
   const phone = document.getElementById("regPhone").value.trim();
-
   if (!name || !job || !city || !phone) { alert(t("fill_all")); return; }
-  if (craftsmanRegLat == null || craftsmanRegLng == null) { alert(t("gps_denied")); return; }
-
+  if (craftsmanRegLat == null) { alert(t("gps_denied")); return; }
   const btn = document.getElementById("registerBtn");
   btn.disabled = true;
-
   const res = await fetch(`${API_BASE}/craftsmen`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, job, city, phone, lat: craftsmanRegLat, lng: craftsmanRegLng }),
   });
-
   btn.disabled = false;
-
   if (res.status === 429) { alert(t("rate_limit_reg")); return; }
   if (!res.ok) { alert(t("error")); return; }
-
   const craftsman = await res.json();
   document.getElementById("mediaCraftsmanId").value = craftsman.id;
   document.getElementById("mediaSection").style.display = "block";
@@ -725,59 +865,6 @@ async function registerCraftsman() {
   alert(t("registered"));
 }
 window.registerCraftsman = registerCraftsman;
-
-// ── Photo/video upload ────────────────────────────────────────────────────────
-
-async function uploadWorkPhoto() {
-  const craftsmanId = document.getElementById("mediaCraftsmanId").value;
-  const fileInput = document.getElementById("workPhotoInput");
-  const caption = document.getElementById("workPhotoCaption").value;
-  const file = fileInput.files[0];
-  const btn = document.getElementById("uploadPhotoBtn");
-  if (!file || !craftsmanId) return;
-  btn.disabled = true; btn.textContent = t("uploading");
-  const urlRes = await fetch(`${API_BASE}/storage/uploads/request-url`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type }),
-  });
-  if (!urlRes.ok) { btn.disabled = false; btn.textContent = t("upload_photo_btn"); alert(t("error")); return; }
-  const { uploadURL, objectPath } = await urlRes.json();
-  const putRes = await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
-  if (!putRes.ok) { btn.disabled = false; btn.textContent = t("upload_photo_btn"); alert(t("error")); return; }
-  await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media/photo`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ objectPath, caption: caption || null }),
-  });
-  btn.disabled = false; btn.textContent = t("upload_photo_btn");
-  fileInput.value = ""; document.getElementById("workPhotoCaption").value = "";
-  refreshMediaPreview(craftsmanId); alert(t("photo_added"));
-}
-window.uploadWorkPhoto = uploadWorkPhoto;
-
-async function addVideoLink() {
-  const craftsmanId = document.getElementById("mediaCraftsmanId").value;
-  const videoUrl = document.getElementById("videoUrlInput").value.trim();
-  const caption = document.getElementById("videoCaptionInput").value;
-  if (!videoUrl || !videoUrl.startsWith("http")) { alert(t("invalid_video")); return; }
-  await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media/video`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ videoUrl, caption: caption || null }),
-  });
-  document.getElementById("videoUrlInput").value = "";
-  document.getElementById("videoCaptionInput").value = "";
-  refreshMediaPreview(craftsmanId); alert(t("video_added"));
-}
-window.addVideoLink = addVideoLink;
-
-async function refreshMediaPreview(craftsmanId) {
-  const preview = document.getElementById("mediaPreview");
-  if (!preview) return;
-  const res = await fetch(`${API_BASE}/craftsmen/${craftsmanId}/media`);
-  const media = res.ok ? await res.json() : [];
-  preview.innerHTML = media.length
-    ? `<div class="gallery-grid">${media.map(renderMediaItem).join("")}</div>`
-    : `<p class="gallery-empty">${t("gallery_empty")}</p>`;
-}
 
 // ── Verification ──────────────────────────────────────────────────────────────
 
@@ -821,22 +908,15 @@ async function showPending() {
         <button class="btn-inline" onclick="approveCraftsman(${c.id})">${t("verify_btn")}</button>
         <button class="btn-inline" style="background:#dc2626" onclick="rejectCraftsman(${c.id})">${t("reject_btn")}</button>
       </div>
-    </div>
-  `).join("") || `<p>${t("no_requests")}</p>`;
+    </div>`).join("") || `<p>${t("no_requests")}</p>`;
 }
 
 async function approveCraftsman(id) {
-  await fetch(`${API_BASE}/craftsmen/${id}/approve`, {
-    method: "POST",
-    headers: { "x-admin-token": adminToken },
-  });
+  await fetch(`${API_BASE}/craftsmen/${id}/approve`, { method: "POST", headers: { "x-admin-token": adminToken } });
   alert(t("verify_success")); showPending();
 }
 async function rejectCraftsman(id) {
-  await fetch(`${API_BASE}/craftsmen/${id}/reject`, {
-    method: "POST",
-    headers: { "x-admin-token": adminToken },
-  });
+  await fetch(`${API_BASE}/craftsmen/${id}/reject`, { method: "POST", headers: { "x-admin-token": adminToken } });
   showPending();
 }
 window.approveCraftsman = approveCraftsman;
@@ -854,7 +934,6 @@ document.getElementById("privacyModal").addEventListener("click", (e) => {
   if (e.target === document.getElementById("privacyModal")) closePrivacyModal();
 });
 
-// Restore admin session if already logged in
 if (adminToken) {
   document.getElementById("adminGate").style.display = "none";
   document.getElementById("adminPanel").style.display = "block";
