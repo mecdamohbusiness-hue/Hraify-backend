@@ -22,46 +22,36 @@
 
 <!-- ── Search Page ── -->
 <div id="searchPage" class="page active">
+
+  <!-- بانر طلب الإذن للموقع — يظهر فقط فالزيارة الأولى -->
+  <div id="gpsBanner" class="gps-banner" style="display:none">
+    <span data-translate="gps_banner_msg">📍 اسمح بالموقع باش نوجدو ليك الحرفيين القريبين</span>
+    <div class="gps-banner-actions">
+      <button class="gps-banner-btn gps-banner-btn--allow" onclick="acceptGpsPermission()" data-translate="gps_banner_btn">السماح</button>
+      <button class="gps-banner-btn gps-banner-btn--deny" onclick="denyGpsPermission()" data-translate="gps_banner_deny">لا شكرا</button>
+    </div>
+  </div>
+
+  <!-- Toast: مدينة مكتشفة -->
+  <div id="cityDetectedToast" class="city-toast" style="display:none"></div>
+
   <div class="card">
     <input type="text" id="searchInput" data-translate-placeholder="search_placeholder" placeholder="شنو خاصك؟ بلومبي، كهربائي...">
-    <select id="cityFilter">
-      <option value="">كل المدن</option>
-      <option value="كازا">الدار البيضاء</option>
-      <option value="الرباط">الرباط</option>
-      <option value="فاس">فاس</option>
-      <option value="مراكش">مراكش</option>
-    </select>
-    <select id="professionFilter">
-      <option value="">جميع المهن</option>
-      <option value="بناء">بناء</option>
-      <option value="تبريد وتكييف">تبريد وتكييف</option>
-      <option value="تكييف">تكييف</option>
-      <option value="تصوير">تصوير</option>
-      <option value="تلميع">تلميع</option>
-      <option value="تنظيف">تنظيف</option>
-      <option value="تركيب زجاج">تركيب زجاج</option>
-      <option value="حدادة">حدادة</option>
-      <option value="حلاقة">حلاقة</option>
-      <option value="خياطة">خياطة</option>
-      <option value="ديكور">ديكور</option>
-      <option value="زليج">زليج</option>
-      <option value="سباكة">سباكة</option>
-      <option value="سيراميك">سيراميك</option>
-      <option value="صباغة">صباغة</option>
-      <option value="طبخ منزلي">طبخ منزلي</option>
-      <option value="تلميع">تلميع</option>
-      <option value="تنظيف">تنظيف</option>
-      <option value="حراسة">حراسة</option>
-      <option value="خياطة">خياطة</option>
-      <option value="كهرباء">كهرباء</option>
-      <option value="كهرباء سيارات">كهرباء سيارات</option>
-      <option value="ميكانيك">ميكانيك</option>
-      <option value="نقل عفش">نقل عفش</option>
-      <option value="نقاشات">نقاشات</option>
-      <option value="نجارة">نجارة</option>
-      <option value="نجار ألمنيوم">نجار ألمنيوم</option>
-      <option value="نكافات العراسات">نكافات العراسات</option>
-    </select>
+
+    <div class="filter-row">
+      <select id="cityFilter" onchange="resetAndSearch()">
+        <option value="">كل المدن</option>
+        <option value="كازا">الدار البيضاء</option>
+        <option value="الرباط">الرباط</option>
+        <option value="فاس">فاس</option>
+        <option value="مراكش">مراكش</option>
+      </select>
+      <!-- كيتملا ديناميكيا من PROFESSION_OPTIONS فـ main.js -->
+      <select id="professionFilter" onchange="resetAndSearch()">
+        <option value="">كل المهن</option>
+      </select>
+    </div>
+
     <button onclick="searchCraftsmen()" data-translate="search_btn">قلب</button>
 
     <div class="sort-bar">
@@ -70,11 +60,17 @@
       <button class="btn-sort" id="sortRating" onclick="setSort('rating',this)" data-translate="sort_rating">⭐ الأعلى تقييم</button>
     </div>
 
-    <label class="available-toggle">
-      <input type="checkbox" id="availableOnlyCheck" onchange="resetAndSearch()">
-      <span class="available-dot available-dot--available"></span>
-      <span data-translate="available_only">متاح الآن فقط</span>
-    </label>
+    <div class="toggles-row">
+      <label class="available-toggle">
+        <input type="checkbox" id="availableOnlyCheck" onchange="resetAndSearch()">
+        <span class="available-dot available-dot--available"></span>
+        <span data-translate="available_only">متاح الآن فقط</span>
+      </label>
+      <label class="available-toggle">
+        <input type="checkbox" id="nearbyOnlyCheck" onchange="resetAndSearch()">
+        <span data-translate="nearby_only">📍 القريبين (15 كم)</span>
+      </label>
+    </div>
 
     <div id="gpsSearchStatus" class="gps-status" style="display:none"></div>
   </div>
@@ -106,34 +102,8 @@
     </div>
     <div id="registerForm" style="display:none">
       <input type="text" id="regName" data-translate-placeholder="name_placeholder" placeholder="الاسم الكامل">
-      <select id="regJob">
-        <option value="">اختر المهنة</option>
-        <option value="بناء">بناء</option>
-        <option value="تبريد وتكييف">تبريد وتكييف</option>
-        <option value="تكييف">تكييف</option>
-        <option value="تصوير">تصوير</option>
-        <option value="تلميع">تلميع</option>
-        <option value="تنظيف">تنظيف</option>
-        <option value="تركيب زجاج">تركيب زجاج</option>
-        <option value="حدادة">حدادة</option>
-        <option value="حلاقة">حلاقة</option>
-        <option value="خياطة">خياطة</option>
-        <option value="ديكور">ديكور</option>
-        <option value="زليج">زليج</option>
-        <option value="سباكة">سباكة</option>
-        <option value="سيراميك">سيراميك</option>
-        <option value="صباغة">صباغة</option>
-        <option value="طبخ منزلي">طبخ منزلي</option>
-        <option value="حراسة">حراسة</option>
-        <option value="كهرباء">كهرباء</option>
-        <option value="كهرباء سيارات">كهرباء سيارات</option>
-        <option value="ميكانيك">ميكانيك</option>
-        <option value="نقل عفش">نقل عفش</option>
-        <option value="نقاشات">نقاشات</option>
-        <option value="نجارة">نجارة</option>
-        <option value="نجار ألمنيوم">نجار ألمنيوم</option>
-        <option value="نكافات العراسات">نكافات العراسات</option>
-      </select>
+      <!-- كيتملا ديناميكيا من buildProfessionDropdowns() -->
+      <select id="regJob"><option value="">اختر المهنة</option></select>
       <select id="regCity">
         <option value="">اختر المدينة</option>
         <option value="كازا">الدار البيضاء</option>

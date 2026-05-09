@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db, craftsmenTable, ratingsTable, contactsTable, adminLogsTable } from "@workspace/db";
-import { eq, or, ilike, and, getTableColumns, sql, count } from "drizzle-orm";
+import { eq, or, ilike, and, getTableColumns, sql, count, isNotNull } from "drizzle-orm";
 import rateLimit from "express-rate-limit";
 import { requireAdmin } from "../middleware/adminAuth";
 import { cache, SEARCH_TTL_MS } from "../lib/cache";
@@ -57,18 +57,39 @@ function parsePagination(query: Record<string, unknown>) {
   return { page, limit, offset };
 }
 
+// حساب المسافة بالكيلومتر باستخدام معادلة Haversine — مباشرة فـ SQL
+function haversineSql(lat: number, lng: number) {
+  return sql<number>`
+    6371 * 2 * ASIN(SQRT(
+      POWER(SIN((${craftsmenTable.lat} - ${lat}) * PI() / 180 / 2), 2) +
+      COS(${lat} * PI() / 180) * COS(${craftsmenTable.lat} * PI() / 180) *
+      POWER(SIN((${craftsmenTable.lng} - ${lng}) * PI() / 180 / 2), 2)
+    ))
+  `;
+}
+
 // ── GET /api/craftsmen ────────────────────────────────────────────────────────
 
 router.get("/craftsmen", async (req, res) => {
-  const { search, city, availableOnly } = req.query as {
+  const { search, city, profession, availableOnly, nearLat, nearLng, nearbyKm } = req.query as {
     search?: string;
     city?: string;
+    profession?: string;
     availableOnly?: string;
+    nearLat?: string;
+    nearLng?: string;
+    nearbyKm?: string;
   };
   const { page, limit, offset } = parsePagination(req.query as Record<string, unknown>);
   const onlyAvailable = availableOnly === "true";
 
-  const cacheKey = `craftsmen:${search ?? ""}:${city ?? ""}:${onlyAvailable}:${page}:${limit}`;
+  // كنشيكو إذا كاين فلتر القريبين
+  const lat = nearLat ? parseFloat(nearLat) : null;
+  const lng = nearLng ? parseFloat(nearLng) : null;
+  const km = nearbyKm ? parseFloat(nearbyKm) : 15;
+  const useNearby = lat !== null && lng !== null && !isNaN(lat) && !isNaN(lng) && km > 0;
+
+  const cacheKey = `craftsmen:${search ?? ""}:${city ?? ""}:${profession ?? ""}:${onlyAvailable}:${useNearby ? `${lat},${lng},${km}` : ""}:${page}:${limit}`;
   const cached = cache.get<object>(cacheKey);
   if (cached) {
     res.setHeader("X-Cache", "HIT");
@@ -77,6 +98,7 @@ router.get("/craftsmen", async (req, res) => {
   }
 
   const conditions: ReturnType<typeof eq>[] = [];
+
   if (search) {
     conditions.push(
       or(
@@ -88,8 +110,20 @@ router.get("/craftsmen", async (req, res) => {
   if (city) {
     conditions.push(eq(craftsmenTable.city, city) as ReturnType<typeof eq>);
   }
+  // فلتر المهنة — كنقارنو مع حقل job
+  if (profession) {
+    conditions.push(ilike(craftsmenTable.job, `%${profession}%`) as ReturnType<typeof eq>);
+  }
   if (onlyAvailable) {
     conditions.push(eq(craftsmenTable.status, "available") as ReturnType<typeof eq>);
+  }
+  // فلتر القريبين — خاصهم يكون عندهم إحداثيات وداخل النطاق المطلوب
+  if (useNearby) {
+    conditions.push(isNotNull(craftsmenTable.lat) as ReturnType<typeof eq>);
+    conditions.push(isNotNull(craftsmenTable.lng) as ReturnType<typeof eq>);
+    conditions.push(
+      sql`${haversineSql(lat!, lng!)} <= ${km}` as unknown as ReturnType<typeof eq>
+    );
   }
 
   const whereClause = conditions.length ? and(...conditions) : undefined;
@@ -157,7 +191,7 @@ router.post("/craftsmen", registrationLimiter, async (req, res) => {
     .returning();
 
   cache.invalidatePrefix("craftsmen:");
-  // Return ownerToken once — client must persist it
+  // كنرجعو ownerToken مرة واحدة — المستخدم خاصه يحفظه
   res.status(201).json({ ...craftsman, ownerToken });
 });
 
